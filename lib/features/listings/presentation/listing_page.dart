@@ -3,6 +3,7 @@ import 'package:flutter_map/flutter_map.dart';
 import 'package:get/get.dart';
 import 'package:latlong2/latlong.dart';
 
+import '../../../core/routing/routes.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/app_map.dart';
 import '../../../core/widgets/failure_text.dart';
@@ -55,6 +56,16 @@ class _Details extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(summary.title, style: texts.headlineSmall),
+              if (summary.hasTour) ...[
+                const SizedBox(height: Space.sm),
+                FilledButton.icon(
+                  onPressed: () =>
+                      Get.toNamed(Routes.tour, arguments: summary.id),
+                  icon: const Icon(Icons.panorama_photosphere_outlined),
+                  label: Text(l10n.visitTour),
+                ),
+                const SizedBox(height: Space.sm),
+              ],
               const SizedBox(height: Space.xs),
               Text('${listing.roomTypeLabel} · ${summary.place}'),
               if (summary.rating case final rating?)

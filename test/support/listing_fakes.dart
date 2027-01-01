@@ -1,5 +1,6 @@
 import 'package:hartourisme_app/app.dart';
 import 'package:hartourisme_app/core/error/result.dart';
+import 'package:hartourisme_app/core/media/motion_source.dart';
 import 'package:hartourisme_app/core/media/photo_picker.dart';
 import 'package:hartourisme_app/core/widgets/app_map.dart';
 import 'package:hartourisme_app/features/auth/domain/auth_repository.dart';
@@ -8,9 +9,11 @@ import 'package:hartourisme_app/features/hosting/domain/hosting_repository.dart'
 import 'package:hartourisme_app/features/listings/domain/listing.dart';
 import 'package:hartourisme_app/features/listings/domain/listing_repository.dart';
 import 'package:hartourisme_app/features/listings/domain/search_filters.dart';
+import 'package:hartourisme_app/features/tour/domain/tour.dart';
+import 'package:hartourisme_app/features/tour/domain/virtual_tour_repository.dart';
 import 'package:mocktail/mocktail.dart';
 
-ListingSummary summary(String id) => ListingSummary(
+ListingSummary summary(String id, {bool hasTour = false}) => ListingSummary(
   id: id,
   title: 'Studio Riviera',
   typeLabel: 'Studio',
@@ -21,6 +24,7 @@ ListingSummary summary(String id) => ListingSummary(
   bedrooms: 1,
   rating: 4.8,
   reviewCount: 12,
+  hasTour: hasTour,
   thumbnailUrl: null,
 );
 
@@ -50,7 +54,7 @@ class FakeListings implements ListingRepository {
   @override
   Future<Result<Listing>> find(String id) async => Success(
     Listing(
-      summary: summary(id),
+      summary: summary(id, hasTour: true),
       description: 'Un studio calme et lumineux.',
       roomTypeLabel: 'Logement entier',
       beds: 1,
@@ -79,6 +83,91 @@ class FakeListings implements ListingRepository {
   );
 }
 
+TourRoom tourRoom(String id, {List<TourLink> links = const []}) => TourRoom(
+  id: id,
+  name: 'Pièce $id',
+  capturedOn: DateTime(2026, 12, 4),
+  planX: 0.3,
+  planY: 0.4,
+  previewUrl: '$id-preview',
+  standardUrl: '$id-standard',
+  highUrl: '$id-high',
+  links: links,
+);
+
+/// Visite simulée ; `onImage` donne le chemin local de chaque image.
+class FakeTours implements VirtualTourRepository, HostTourRepository {
+  List<TourRoom> current = [];
+  Future<Result<String>> Function(String url) onImage = (url) async =>
+      Success(url);
+  final images = <String>[];
+  final calls = <String>[];
+
+  Result<List<TourRoom>> _done(String call) {
+    calls.add(call);
+    return Success(current);
+  }
+
+  @override
+  Future<Result<String>> image(String url) {
+    images.add(url);
+    return onImage(url);
+  }
+
+  @override
+  Future<Result<List<TourRoom>>> rooms(String listingId) async =>
+      Success(current);
+
+  @override
+  Future<Result<List<TourRoom>>> hostRooms(String listingId) async =>
+      Success(current);
+
+  @override
+  Future<Result<List<TourRoom>>> addRoom(
+    String listingId, {
+    required String name,
+    required DateTime capturedOn,
+    required String path,
+  }) async {
+    current = [...current, tourRoom('${current.length + 1}')];
+    return _done('ajout $name $path');
+  }
+
+  @override
+  Future<Result<List<TourRoom>>> moveRoom(
+    String listingId,
+    String roomId, {
+    required double planX,
+    required double planY,
+  }) async => _done(
+    'place $roomId ${planX.toStringAsFixed(2)} ${planY.toStringAsFixed(2)}',
+  );
+
+  @override
+  Future<Result<List<TourRoom>>> setLinks(
+    String listingId,
+    String roomId,
+    List<TourLink> links,
+  ) async => _done('passages $roomId ${links.map((l) => l.roomId).join(',')}');
+
+  @override
+  Future<Result<List<TourRoom>>> deleteRoom(
+    String listingId,
+    String roomId,
+  ) async {
+    current = [
+      for (final room in current)
+        if (room.id != roomId) room,
+    ];
+    return _done('suppression $roomId');
+  }
+}
+
+class FakeMotion implements MotionSource {
+  @override
+  Stream<({double yaw, double pitch})> turns() => const Stream.empty();
+}
+
 class MockHosting extends Mock implements HostingRepository {}
 
 class FakePicker implements PhotoPicker {
@@ -90,6 +179,9 @@ class FakePicker implements PhotoPicker {
 
   @override
   Future<String?> fromCamera() async => photos.firstOrNull;
+
+  @override
+  Future<String?> panorama() async => photos.firstOrNull;
 }
 
 HostListing hostListing({Set<MissingItem> missing = const {}}) => HostListing(
@@ -136,10 +228,15 @@ HarTourismeApp testApp({
   ListingRepository? listings,
   HostingRepository? hosting,
   PhotoPicker? picker,
+  FakeTours? tours,
+  MotionSource? motion,
 }) => HarTourismeApp(
   authRepository: auth,
   listingRepository: listings ?? FakeListings(),
   hostingRepository: hosting ?? MockHosting(),
+  tourRepository: tours ?? FakeTours(),
+  hostTourRepository: tours ?? FakeTours(),
   photoPicker: picker ?? FakePicker(),
+  motionSource: motion ?? FakeMotion(),
   mapTiles: const MapTiles('https://tuiles.invalid/{z}/{x}/{y}.png'),
 );

@@ -132,6 +132,14 @@ class HostListingPage extends GetView<HostListingController> {
             section(l10n.sectionPhotos, () => PhotosPage(controller), {
               MissingItem.photos,
             }),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.panorama_photosphere_outlined),
+              title: Text(l10n.tour),
+              subtitle: Text(l10n.optional),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: busy ? null : () => _openTour(listing.id),
+            ),
             if (listing.status == ListingStatus.approved)
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
@@ -160,6 +168,11 @@ class HostListingPage extends GetView<HostListingController> {
         ),
       ),
     );
+  }
+
+  Future<void> _openTour(String id) async {
+    await Get.toNamed<void>(Routes.hostTour, arguments: id);
+    await controller.refreshListing();
   }
 
   Future<void> _sendDocuments() async {

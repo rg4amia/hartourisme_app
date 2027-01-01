@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import 'core/media/motion_source.dart';
 import 'core/media/photo_picker.dart';
 import 'core/routing/routes.dart';
 import 'core/theme/app_theme.dart';
@@ -21,6 +22,11 @@ import 'features/hosting/presentation/hosting_bindings.dart';
 import 'features/listings/domain/listing_repository.dart';
 import 'features/listings/presentation/listing_page.dart';
 import 'features/listings/presentation/listing_search_controller.dart';
+import 'features/tour/domain/virtual_tour_repository.dart';
+import 'features/tour/presentation/host_tour_controller.dart';
+import 'features/tour/presentation/host_tour_page.dart';
+import 'features/tour/presentation/tour_controller.dart';
+import 'features/tour/presentation/tour_page.dart';
 import 'l10n/app_localizations.dart';
 
 class HarTourismeApp extends StatelessWidget {
@@ -29,14 +35,20 @@ class HarTourismeApp extends StatelessWidget {
     required this.authRepository,
     required this.listingRepository,
     required this.hostingRepository,
+    required this.tourRepository,
+    required this.hostTourRepository,
     required this.photoPicker,
+    required this.motionSource,
     required this.mapTiles,
   });
 
   final AuthRepository authRepository;
   final ListingRepository listingRepository;
   final HostingRepository hostingRepository;
+  final VirtualTourRepository tourRepository;
+  final HostTourRepository hostTourRepository;
   final PhotoPicker photoPicker;
+  final MotionSource motionSource;
   final MapTiles mapTiles;
 
   @override
@@ -53,7 +65,10 @@ class HarTourismeApp extends StatelessWidget {
       Get.put(SessionController(authRepository), permanent: true);
       Get.put<ListingRepository>(listingRepository, permanent: true);
       Get.put<HostingRepository>(hostingRepository, permanent: true);
+      Get.put<VirtualTourRepository>(tourRepository, permanent: true);
+      Get.put<HostTourRepository>(hostTourRepository, permanent: true);
       Get.put<PhotoPicker>(photoPicker, permanent: true);
+      Get.put<MotionSource>(motionSource, permanent: true);
       Get.put(mapTiles, permanent: true);
       Get.put(ListingSearchController(listingRepository), permanent: true);
     }),
@@ -86,6 +101,24 @@ class HarTourismeApp extends StatelessWidget {
         binding: BindingsBuilder(() {
           final id = Get.arguments as String;
           Get.lazyPut(() => ListingController(Get.find(), id));
+        }),
+      ),
+      GetPage(
+        name: Routes.tour,
+        page: () => const TourPage(),
+        binding: BindingsBuilder(() {
+          final id = Get.arguments as String;
+          Get.lazyPut(() => TourController(Get.find(), id));
+        }),
+      ),
+      GetPage(
+        name: Routes.hostTour,
+        page: () => const HostTourPage(),
+        binding: BindingsBuilder(() {
+          final id = Get.arguments as String;
+          Get.lazyPut(
+            () => HostTourController(Get.find(), Get.find(), Get.find(), id),
+          );
         }),
       ),
       GetPage(

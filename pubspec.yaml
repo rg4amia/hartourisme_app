@@ -18,6 +18,8 @@ dependencies:
   flutter_map: ^8.4.0
   latlong2: ^0.10.1
   image_picker: ^1.2.4
+  sensors_plus: ^7.1.1
+  path_provider: ^2.1.6
 
 dev_dependencies:
   flutter_test:
@@ -29,6 +31,8 @@ dev_dependencies:
 flutter:
   generate: true
   uses-material-design: true
+  shaders:
+    - shaders/panorama.frag
   assets:
     - assets/fonts/OFL-Inter.txt
     - assets/fonts/OFL-Epilogue.txt

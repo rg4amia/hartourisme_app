@@ -3,7 +3,7 @@
 Application Android et iOS de location de résidences meublées en Côte d'Ivoire, avec visite 360°.
 L'API est fournie par le projet Laravel `../hartourism`.
 
-**État :** phase 3 (annonces) : recherche avec filtres et carte, fiche, vérification de l'hôte, création et envoi d'une annonce. La visite 360° arrive en phase 4, la réservation en phase 5.
+**État :** phase 4 (visite 360°) : lecteur, mini-plan, gyroscope, prise de vue et envoi par l'hôte, en plus de la recherche et des annonces. Lecteur mesuré sur un itel S686LN ; parcours complet, gyroscope et vraie photo 360° à essayer sur téléphone. La réservation arrive en phase 5.
 
 - [Cadrage](docs/CADRAGE.md) : existant, modèle de données, phases et critères d'acceptation
 - [Architecture](ARCHITECTURE.md)
@@ -32,6 +32,15 @@ flutter test
 # (la recherche demande au moins une annonce en ligne)
 flutter test integration_test --dart-define-from-file=config/dev.json
 ```
+
+Fluidité de la visite 360°, sur un téléphone Android branché en USB (débogage USB activé) :
+
+```bash
+flutter drive --profile --driver=test_driver/integration_test.dart \
+  --target=integration_test/tour_performance_test.dart
+```
+
+Le test affiche le temps de calcul des trames et l'écart entre deux trames affichées. Il échoue si plus de 5 % des écarts dépassent 33 ms (30 images par seconde).
 
 `MAP_TILE_URL` remplace le fond de carte. Par défaut : OpenStreetMap, sans garantie de service ; prévoir un fournisseur avant la mise en production.
 

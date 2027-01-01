@@ -40,6 +40,7 @@ void main() {
               'bedrooms': 1,
               'average_rating': 5,
               'review_count': 1,
+              'has_tour': false,
               'thumbnail_url': null,
             },
           ],

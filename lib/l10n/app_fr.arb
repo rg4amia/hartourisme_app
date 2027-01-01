@@ -301,5 +301,71 @@
         "type": "int"
       }
     }
+  },
+  "errorStorage": "Le téléphone manque d'espace de stockage.",
+  "tour": "Visite 360°",
+  "tourBadge": "360°",
+  "visitTour": "Visiter en 360°",
+  "optional": "Facultatif",
+  "closeTour": "Fermer la visite",
+  "motionOn": "Tourner avec le téléphone",
+  "motionOff": "Tourner au doigt",
+  "openPlan": "Plan et liste des pièces",
+  "seePhotos": "Voir les photos",
+  "tourSlow": "La visite est lente. Vous pouvez revenir aux photos.",
+  "tourUnavailable": "Ce téléphone ne peut pas afficher la visite. Consultez les photos.",
+  "tourIntro": "Ajoutez une photo 360° par pièce, prise avec une caméra 360° ou une application qui en produit.",
+  "captureGuide": "Guide de prise de vue",
+  "linksHelp": "Touchez une pièce pour y placer les passages vers les autres.",
+  "arrangePlan": "Organiser le mini-plan",
+  "arrangePlanHelp": "Choisissez une pièce, puis touchez sa place sur le plan.",
+  "addRoom": "Ajouter une pièce",
+  "roomName": "Nom de la pièce",
+  "roomNameHelp": "Exemple : Salon",
+  "choosePanorama": "Choisir la photo 360°",
+  "captureDate": "Date de prise de vue",
+  "panoramaMissing": "Choisissez une photo 360°.",
+  "sendRoom": "Envoyer la pièce",
+  "deleteRoomBody": "Sa photo et les passages qui y mènent seront supprimés.",
+  "placeLinkHelp": "Tournez la photo et touchez une porte pour placer un passage. Touchez un passage pour le supprimer.",
+  "linkTarget": "Où mène ce passage ?",
+  "guideCamera": "Utilisez une caméra 360° ou une application qui enregistre une photo 360° complète. Une photo panoramique ordinaire ne convient pas.",
+  "guideTidy": "Rangez la pièce et retirez les papiers, photos de famille et objets de valeur.",
+  "guideCenter": "Placez la caméra au centre de la pièce, à hauteur des yeux, sur un pied.",
+  "guideLight": "Ouvrez les rideaux et allumez toutes les lumières.",
+  "guideHide": "Déclenchez à distance et sortez de la pièce.",
+  "guideExport": "Exportez la photo entière, deux fois plus large que haute, sans la recadrer.",
+  "guideReal": "Montrez uniquement le logement loué, dans son état actuel. Notre équipe vérifie chaque visite.",
+  "capturedOn": "Prise le {date}",
+  "@capturedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteRoomTitle": "Supprimer « {name} » ?",
+  "@deleteRoomTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteLinkTitle": "Supprimer le passage vers « {name} » ?",
+  "@deleteLinkTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "linkCount": "{count, plural, =0{Aucun passage} =1{1 passage} other{{count} passages}}",
+  "@linkCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

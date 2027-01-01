@@ -6,6 +6,9 @@ abstract interface class PhotoPicker {
   Future<List<String>> fromGallery({required int limit});
 
   Future<String?> fromCamera();
+
+  /// Photo 360° déjà assemblée, réduite à 4096 px de large.
+  Future<String?> panorama();
 }
 
 class DevicePhotoPicker implements PhotoPicker {
@@ -40,6 +43,22 @@ class DevicePhotoPicker implements PhotoPicker {
         maxWidth: _maxSide,
         maxHeight: _maxSide,
         imageQuality: _quality,
+        requestFullMetadata: false,
+      );
+      return photo?.path;
+    } on PlatformException {
+      return null;
+    }
+  }
+
+  @override
+  Future<String?> panorama() async {
+    try {
+      // Seule la largeur est bornée : la hauteur suit, et reste à la moitié.
+      final photo = await ImagePicker().pickImage(
+        source: ImageSource.gallery,
+        maxWidth: 4096,
+        imageQuality: 90,
         requestFullMetadata: false,
       );
       return photo?.path;

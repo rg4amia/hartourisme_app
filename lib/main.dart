@@ -1,17 +1,23 @@
+import 'dart:io';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:path_provider/path_provider.dart';
 
 import 'app.dart';
 import 'core/config/app_config.dart';
+import 'core/media/motion_source.dart';
 import 'core/media/photo_picker.dart';
 import 'core/network/api_client.dart';
+import 'core/network/media_cache.dart';
 import 'core/network/token_store.dart';
 import 'core/storage/secure_store.dart';
 import 'core/widgets/app_map.dart';
 import 'features/auth/data/api_auth_repository.dart';
 import 'features/hosting/data/api_hosting_repository.dart';
 import 'features/listings/data/api_listing_repository.dart';
+import 'features/tour/data/api_tour_repository.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
@@ -27,6 +33,12 @@ void main() {
   const store = DeviceSecureStore();
   final tokens = TokenStore(store);
   final api = ApiClient(baseUrl: config.apiBaseUrl, tokens: tokens);
+  final tours = ApiTourRepository(
+    api,
+    MediaCache(
+      () async => Directory('${(await getTemporaryDirectory()).path}/visites'),
+    ),
+  );
   runApp(
     HarTourismeApp(
       authRepository: ApiAuthRepository(
@@ -37,7 +49,10 @@ void main() {
       ),
       listingRepository: ApiListingRepository(api),
       hostingRepository: ApiHostingRepository(api),
+      tourRepository: tours,
+      hostTourRepository: tours,
       photoPicker: const DevicePhotoPicker(),
+      motionSource: const DeviceMotionSource(),
       mapTiles: MapTiles(config.mapTileUrl),
     ),
   );

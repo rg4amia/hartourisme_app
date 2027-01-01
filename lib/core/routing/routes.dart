@@ -8,4 +8,6 @@ abstract final class Routes {
   static const hostListings = '/mes-annonces';
   static const hostListing = '/mes-annonces/annonce';
   static const hostVerification = '/verification-hote';
+  static const tour = '/logement/visite';
+  static const hostTour = '/mes-annonces/visite';
 }

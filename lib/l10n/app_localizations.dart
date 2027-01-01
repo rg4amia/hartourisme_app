@@ -1113,6 +1113,234 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{count, plural, =0{Sans chambre séparée} =1{1 chambre} other{{count} chambres}}'**
   String bedroomCount(int count);
+
+  /// No description provided for @errorStorage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le téléphone manque d\'espace de stockage.'**
+  String get errorStorage;
+
+  /// No description provided for @tour.
+  ///
+  /// In fr, this message translates to:
+  /// **'Visite 360°'**
+  String get tour;
+
+  /// No description provided for @tourBadge.
+  ///
+  /// In fr, this message translates to:
+  /// **'360°'**
+  String get tourBadge;
+
+  /// No description provided for @visitTour.
+  ///
+  /// In fr, this message translates to:
+  /// **'Visiter en 360°'**
+  String get visitTour;
+
+  /// No description provided for @optional.
+  ///
+  /// In fr, this message translates to:
+  /// **'Facultatif'**
+  String get optional;
+
+  /// No description provided for @closeTour.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermer la visite'**
+  String get closeTour;
+
+  /// No description provided for @motionOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tourner avec le téléphone'**
+  String get motionOn;
+
+  /// No description provided for @motionOff.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tourner au doigt'**
+  String get motionOff;
+
+  /// No description provided for @openPlan.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plan et liste des pièces'**
+  String get openPlan;
+
+  /// No description provided for @seePhotos.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir les photos'**
+  String get seePhotos;
+
+  /// No description provided for @tourSlow.
+  ///
+  /// In fr, this message translates to:
+  /// **'La visite est lente. Vous pouvez revenir aux photos.'**
+  String get tourSlow;
+
+  /// No description provided for @tourUnavailable.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce téléphone ne peut pas afficher la visite. Consultez les photos.'**
+  String get tourUnavailable;
+
+  /// No description provided for @tourIntro.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez une photo 360° par pièce, prise avec une caméra 360° ou une application qui en produit.'**
+  String get tourIntro;
+
+  /// No description provided for @captureGuide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Guide de prise de vue'**
+  String get captureGuide;
+
+  /// No description provided for @linksHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez une pièce pour y placer les passages vers les autres.'**
+  String get linksHelp;
+
+  /// No description provided for @arrangePlan.
+  ///
+  /// In fr, this message translates to:
+  /// **'Organiser le mini-plan'**
+  String get arrangePlan;
+
+  /// No description provided for @arrangePlanHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez une pièce, puis touchez sa place sur le plan.'**
+  String get arrangePlanHelp;
+
+  /// No description provided for @addRoom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter une pièce'**
+  String get addRoom;
+
+  /// No description provided for @roomName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom de la pièce'**
+  String get roomName;
+
+  /// No description provided for @roomNameHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exemple : Salon'**
+  String get roomNameHelp;
+
+  /// No description provided for @choosePanorama.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir la photo 360°'**
+  String get choosePanorama;
+
+  /// No description provided for @captureDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Date de prise de vue'**
+  String get captureDate;
+
+  /// No description provided for @panoramaMissing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez une photo 360°.'**
+  String get panoramaMissing;
+
+  /// No description provided for @sendRoom.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer la pièce'**
+  String get sendRoom;
+
+  /// No description provided for @deleteRoomBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sa photo et les passages qui y mènent seront supprimés.'**
+  String get deleteRoomBody;
+
+  /// No description provided for @placeLinkHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tournez la photo et touchez une porte pour placer un passage. Touchez un passage pour le supprimer.'**
+  String get placeLinkHelp;
+
+  /// No description provided for @linkTarget.
+  ///
+  /// In fr, this message translates to:
+  /// **'Où mène ce passage ?'**
+  String get linkTarget;
+
+  /// No description provided for @guideCamera.
+  ///
+  /// In fr, this message translates to:
+  /// **'Utilisez une caméra 360° ou une application qui enregistre une photo 360° complète. Une photo panoramique ordinaire ne convient pas.'**
+  String get guideCamera;
+
+  /// No description provided for @guideTidy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rangez la pièce et retirez les papiers, photos de famille et objets de valeur.'**
+  String get guideTidy;
+
+  /// No description provided for @guideCenter.
+  ///
+  /// In fr, this message translates to:
+  /// **'Placez la caméra au centre de la pièce, à hauteur des yeux, sur un pied.'**
+  String get guideCenter;
+
+  /// No description provided for @guideLight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrez les rideaux et allumez toutes les lumières.'**
+  String get guideLight;
+
+  /// No description provided for @guideHide.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déclenchez à distance et sortez de la pièce.'**
+  String get guideHide;
+
+  /// No description provided for @guideExport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exportez la photo entière, deux fois plus large que haute, sans la recadrer.'**
+  String get guideExport;
+
+  /// No description provided for @guideReal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Montrez uniquement le logement loué, dans son état actuel. Notre équipe vérifie chaque visite.'**
+  String get guideReal;
+
+  /// No description provided for @capturedOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prise le {date}'**
+  String capturedOn(String date);
+
+  /// No description provided for @deleteRoomTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer « {name} » ?'**
+  String deleteRoomTitle(String name);
+
+  /// No description provided for @deleteLinkTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer le passage vers « {name} » ?'**
+  String deleteLinkTitle(String name);
+
+  /// No description provided for @linkCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Aucun passage} =1{1 passage} other{{count} passages}}'**
+  String linkCount(int count);
 }
 
 class _AppLocalizationsDelegate

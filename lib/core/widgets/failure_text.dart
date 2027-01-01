@@ -6,6 +6,7 @@ String failureText(AppLocalizations l10n, Failure failure) => switch (failure) {
   SessionExpiredFailure() => l10n.errorSession,
   ForbiddenFailure(code: 'account_suspended') => l10n.errorSuspended,
   ForbiddenFailure(code: 'email_not_verified') => l10n.errorEmailNotVerified,
+  StorageFailure() => l10n.errorStorage,
   NotFoundFailure() => l10n.errorNotFound,
   ConflictFailure(:final code) => switch (code) {
     'listing_has_bookings' => l10n.errorListingHasBookings,

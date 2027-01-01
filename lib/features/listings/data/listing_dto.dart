@@ -54,6 +54,7 @@ ListingSummary _summary(Json json) => ListingSummary(
   bedrooms: json['bedrooms'] as int,
   rating: (json['average_rating'] as num?)?.toDouble(),
   reviewCount: json['review_count'] as int,
+  hasTour: json['has_tour'] as bool,
   thumbnailUrl: json['thumbnail_url'] as String?,
 );
 

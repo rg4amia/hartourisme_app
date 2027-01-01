@@ -105,6 +105,9 @@ class HostListingController extends SubmitController {
     return created;
   }
 
+  /// Modifier la visite peut renvoyer l'annonce en validation.
+  Future<void> refreshListing() => _update(() => _repository.find(_id!));
+
   Future<bool> save(ListingSection section) =>
       _update(() => _repository.save(_id!, section));
 

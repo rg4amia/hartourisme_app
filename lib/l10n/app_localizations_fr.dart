@@ -627,4 +627,144 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get errorStorage => 'Le téléphone manque d\'espace de stockage.';
+
+  @override
+  String get tour => 'Visite 360°';
+
+  @override
+  String get tourBadge => '360°';
+
+  @override
+  String get visitTour => 'Visiter en 360°';
+
+  @override
+  String get optional => 'Facultatif';
+
+  @override
+  String get closeTour => 'Fermer la visite';
+
+  @override
+  String get motionOn => 'Tourner avec le téléphone';
+
+  @override
+  String get motionOff => 'Tourner au doigt';
+
+  @override
+  String get openPlan => 'Plan et liste des pièces';
+
+  @override
+  String get seePhotos => 'Voir les photos';
+
+  @override
+  String get tourSlow => 'La visite est lente. Vous pouvez revenir aux photos.';
+
+  @override
+  String get tourUnavailable =>
+      'Ce téléphone ne peut pas afficher la visite. Consultez les photos.';
+
+  @override
+  String get tourIntro =>
+      'Ajoutez une photo 360° par pièce, prise avec une caméra 360° ou une application qui en produit.';
+
+  @override
+  String get captureGuide => 'Guide de prise de vue';
+
+  @override
+  String get linksHelp =>
+      'Touchez une pièce pour y placer les passages vers les autres.';
+
+  @override
+  String get arrangePlan => 'Organiser le mini-plan';
+
+  @override
+  String get arrangePlanHelp =>
+      'Choisissez une pièce, puis touchez sa place sur le plan.';
+
+  @override
+  String get addRoom => 'Ajouter une pièce';
+
+  @override
+  String get roomName => 'Nom de la pièce';
+
+  @override
+  String get roomNameHelp => 'Exemple : Salon';
+
+  @override
+  String get choosePanorama => 'Choisir la photo 360°';
+
+  @override
+  String get captureDate => 'Date de prise de vue';
+
+  @override
+  String get panoramaMissing => 'Choisissez une photo 360°.';
+
+  @override
+  String get sendRoom => 'Envoyer la pièce';
+
+  @override
+  String get deleteRoomBody =>
+      'Sa photo et les passages qui y mènent seront supprimés.';
+
+  @override
+  String get placeLinkHelp =>
+      'Tournez la photo et touchez une porte pour placer un passage. Touchez un passage pour le supprimer.';
+
+  @override
+  String get linkTarget => 'Où mène ce passage ?';
+
+  @override
+  String get guideCamera =>
+      'Utilisez une caméra 360° ou une application qui enregistre une photo 360° complète. Une photo panoramique ordinaire ne convient pas.';
+
+  @override
+  String get guideTidy =>
+      'Rangez la pièce et retirez les papiers, photos de famille et objets de valeur.';
+
+  @override
+  String get guideCenter =>
+      'Placez la caméra au centre de la pièce, à hauteur des yeux, sur un pied.';
+
+  @override
+  String get guideLight => 'Ouvrez les rideaux et allumez toutes les lumières.';
+
+  @override
+  String get guideHide => 'Déclenchez à distance et sortez de la pièce.';
+
+  @override
+  String get guideExport =>
+      'Exportez la photo entière, deux fois plus large que haute, sans la recadrer.';
+
+  @override
+  String get guideReal =>
+      'Montrez uniquement le logement loué, dans son état actuel. Notre équipe vérifie chaque visite.';
+
+  @override
+  String capturedOn(String date) {
+    return 'Prise le $date';
+  }
+
+  @override
+  String deleteRoomTitle(String name) {
+    return 'Supprimer « $name » ?';
+  }
+
+  @override
+  String deleteLinkTitle(String name) {
+    return 'Supprimer le passage vers « $name » ?';
+  }
+
+  @override
+  String linkCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count passages',
+      one: '1 passage',
+      zero: 'Aucun passage',
+    );
+    return '$_temp0';
+  }
 }

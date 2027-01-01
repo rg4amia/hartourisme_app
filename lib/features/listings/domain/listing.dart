@@ -12,6 +12,7 @@ class ListingSummary {
     required this.bedrooms,
     required this.rating,
     required this.reviewCount,
+    required this.hasTour,
     required this.thumbnailUrl,
   });
 
@@ -29,6 +30,7 @@ class ListingSummary {
   final int bedrooms;
   final double? rating;
   final int reviewCount;
+  final bool hasTour;
   final String? thumbnailUrl;
 }
 

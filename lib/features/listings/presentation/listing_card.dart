@@ -33,7 +33,31 @@ class ListingCard extends StatelessWidget {
           children: [
             AspectRatio(
               aspectRatio: 16 / 10,
-              child: NetworkPhoto(listing.thumbnailUrl),
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  NetworkPhoto(listing.thumbnailUrl),
+                  if (listing.hasTour)
+                    Positioned(
+                      left: Space.sm,
+                      top: Space.sm,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 4,
+                        ),
+                        decoration: BoxDecoration(
+                          color: const Color(0xE60F172A),
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Text(
+                          l10n.tourBadge,
+                          style: const TextStyle(color: Colors.white),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
             ),
             Padding(
               padding: const EdgeInsets.all(Space.md),

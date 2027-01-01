@@ -37,6 +37,11 @@ final class ConflictFailure extends Failure {
   final String? code;
 }
 
+/// Plus de place sur le téléphone, ou fichier illisible.
+final class StorageFailure extends Failure {
+  const StorageFailure();
+}
+
 /// Erreur du serveur ou réponse inattendue.
 final class ServerFailure extends Failure {
   const ServerFailure();

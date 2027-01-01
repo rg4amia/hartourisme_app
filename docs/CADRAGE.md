@@ -62,7 +62,7 @@ Voir [ARCHITECTURE.md](../ARCHITECTURE.md). Les décisions sont suivies dans [DE
 | `properties` | étendre | commune, quartier, prix semaine et mois, statut brouillon |
 | `rooms` | nouvelle | bien, type, nom, position sur le mini-plan |
 | `media` | évolution de `property_photos` | bien, pièce, type (photo, 360, GLB), taille, date de capture |
-| `virtual_tours`, `tour_hotspots` | nouvelles | niveau, statut de validation ; pièce source, pièce cible, angles |
+| `tour_hotspots` | nouvelle | pièce source, pièce cible, angles (pas de `virtual_tours`, voir T18) |
 | `availability_blocks` | remplace `availability_calendar` | bien, période `[début, fin)`, motif |
 | `pricing_rules` | nouvelle | période, prix, priorité |
 | `bookings` | étendre | nouveaux états, `expires_at`, politique d'annulation figée |

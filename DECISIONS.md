@@ -15,6 +15,7 @@ Une ligne par décision. On n'efface pas une décision remplacée : on change so
 | P7 | 31/12/2026 | Caution réglée directement entre client et hôte | Cohérent avec P1 | Pas d'arbitrage financier par la plateforme | Retenue au lancement de la phase 2 |
 | P8 | 01/01/2027 | Modifier le contenu d'une annonce approuvée la renvoie en validation, et la masque pendant ce temps | Éviter qu'une annonce change après contrôle | Plus de travail de modération | Retenue en phase 3, à confirmer |
 | P9 | 01/01/2027 | 3 photos au minimum, 20 au maximum | Annonce utile sans envoi trop lourd | Seuil arbitraire | Retenue en phase 3, à confirmer |
+| P10 | 01/01/2027 | Visite facultative, 12 pièces au maximum, contrôlée avec l'annonce | Poids borné, une seule validation | Ajouter une pièce masque l'annonce jusqu'à validation | Retenue en phase 4, à confirmer |
 
 ## Technique
 
@@ -35,6 +36,9 @@ Une ligne par décision. On n'efface pas une décision remplacée : on change so
 | T13 | 01/01/2027 | Position publique arrondie au centième de degré | Le site publiait l'adresse et le point exacts | Codée, non déployée |
 | T14 | 01/01/2027 | Photos redessinées par GD sur le serveur | Retire toutes les métadonnées, pas seulement le GPS | Codée, non déployée |
 | T15 | 01/01/2027 | Pièces d'identité chiffrées avec `APP_KEY` | Un accès au disque ne suffit plus pour les lire | Codée, non déployée |
+| T16 | 01/01/2027 | Lecteur 360° interne : un shader et une caméra en Dart, sans paquet | `panorama_viewer` 3.0.0 et `flutter_scene` demandent un Flutter plus récent que 3.44 | Codée ; mesurée le 01/01/2027 sur un itel S686LN (Android 15, 8 Go) avec une image de 4096 px : écart médian 16,7 ms, 95e centile 33,3 ms |
+| T17 | 01/01/2027 | Trois tailles d'image par pièce, la plus lourde réservée aux bons réseaux et téléphones | Affichage rapide et poids maîtrisé | Codée, non déployée |
+| T18 | 01/01/2027 | Pas de table `virtual_tours` : les pièces sont rattachées à l'annonce | Une visite par annonce, validée avec elle | Codée, non déployée |
 
 ## Points ouverts
 
@@ -45,4 +49,7 @@ Une ligne par décision. On n'efface pas une décision remplacée : on change so
 | Avis juridique : BCEAO (encaissement d'un acompte) et ARTCI (loi 2013-450) | Avant la phase 5 |
 | Logo vectoriel sans halo, pour l'icône de l'application | Phase 2 |
 | Fin des abonnements en cours | Avant leur retrait |
-| Moteur de lecture 360° : prototype sur un Android d'entrée de gamme | Début de phase 4 |
+| Visite 360° sur téléphone : parcours complet avec une vraie photo, gyroscope, réseau lent | Pour clore la phase 4 |
+| Visite 360° sur un téléphone de 2 à 3 Go de mémoire | Avant la publication |
+| Détection des téléphones lents : elle mesure le temps de calcul, pas l'écart entre trames, et peut manquer une puce graphique lente | Avant la publication |
+| Photographe professionnel : contact, prix, villes, déroulement | Avant d'afficher l'offre dans l'application |

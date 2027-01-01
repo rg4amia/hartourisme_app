@@ -1,6 +1,6 @@
 # Architecture
 
-Cible validée en phase 1. Le socle (phase 2) et les annonces (phase 3) sont en place : `core`, `auth`, `listings`, `hosting`, et côté API le compte, la lecture des séjours, la recherche et l'espace hôte. Le reste est à venir. Les choix et leurs raisons sont dans [DECISIONS.md](DECISIONS.md).
+Cible validée en phase 1. Le socle (phase 2), les annonces (phase 3) et la visite 360° (phase 4) sont en place : `core`, `auth`, `listings`, `hosting`, `tour`, et côté API le compte, la lecture des séjours, la recherche, l'espace hôte et les pièces à visiter. Le reste est à venir. Les choix et leurs raisons sont dans [DECISIONS.md](DECISIONS.md).
 
 ## Vue d'ensemble
 
@@ -27,7 +27,7 @@ lib/
     presentation/  pages, widgets, contrôleurs GetX, binding
 ```
 
-Fonctionnalités : `auth`, `listings` (recherche et fiche), `hosting` (espace hôte) ; à venir `tour`, `booking`, `payment`, `messaging`, `reviews`, `favorites`.
+Fonctionnalités : `auth`, `listings` (recherche et fiche), `hosting` (espace hôte), `tour` (visite 360°) ; à venir `booking`, `payment`, `messaging`, `reviews`, `favorites`.
 
 Règles :
 - `domain` n'importe ni Flutter, ni GetX, ni `data`. Un test en CI le vérifie.
@@ -47,10 +47,10 @@ Règles :
 | Domaine | Routes principales (`/api/v1`) |
 |---|---|
 | Compte | `POST auth/register`, `auth/login`, `auth/email/verify`, `auth/forgot-password`, `auth/otp` (à venir), `auth/refresh`, `auth/logout` ; `GET·PATCH·DELETE me` |
-| Catalogue | `GET listings`, `listings/{id}`, `listings/{id}/availability`, `listing-options` ; `listings/{id}/tour` (à venir) |
+| Catalogue | `GET listings`, `listings/{id}`, `listings/{id}/availability`, `listing-options`, `listings/{id}/tour` |
 | Séjour | `POST quotes`, `POST bookings`, `GET bookings`, `bookings/{id}`, `POST bookings/{id}/cancel`, `bookings/{id}/payments`, `GET bookings/{id}/receipt` |
 | Social | `GET·POST conversations`, `conversations/{id}/messages` ; `POST bookings/{id}/review` ; `PUT·DELETE favorites/{property}` ; `POST reports` |
-| Hôte | `POST host/verification` ; `host/listings` (CRUD, `submit`, `photos`) ; à venir : `host/listings/{id}/rooms`, `tour`, `blocks`, `pricing-rules` ; `POST host/bookings/{id}/accept`, `reject` ; `GET host/stats` |
+| Hôte | `POST host/verification` ; `host/listings` (CRUD, `submit`, `photos`, `rooms`) ; à venir : `blocks`, `pricing-rules` ; `POST host/bookings/{id}/accept`, `reject` ; `GET host/stats` |
 | Appareil | `PUT·DELETE devices/{token}` |
 
 ## Annonce
@@ -101,7 +101,7 @@ Tables réutilisées, étendues et nouvelles : voir [docs/CADRAGE.md](docs/CADRA
 ```
 users ─┬─ owner_verifications
        ├─ properties ─┬─ rooms ─── media
-       │              ├─ virtual_tours ─── tour_hotspots (pièce → pièce)
+       │              │     └─ tour_hotspots (pièce → pièce)
        │              ├─ availability_blocks, pricing_rules
        │              └─ bookings ─┬─ booking_checkouts, payments ─── refunds
        │                           ├─ reviews
@@ -112,7 +112,14 @@ users ─┬─ owner_verifications
 
 ## Visite virtuelle
 
-`VirtualTourRepository` renvoie une visite décrite sans référence au moteur d'affichage : pièces, images par niveau de qualité, passages, plan, date de capture. Un lecteur par niveau (360°, glTF, photoréaliste) est choisi selon la visite, l'appareil et le réseau, avec repli sur les photos.
+`VirtualTourRepository` décrit une visite sans référence au moteur d'affichage : pièces, images par niveau de qualité, passages, plan, date de capture. Seul le niveau 360° existe ; un lecteur glTF ou photoréaliste pourra s'ajouter (phase 8). Draco et KTX2, prévus pour la 3D, ne servent pas ici.
+
+- **Serveur.** Tables `rooms` et `tour_hotspots`. L'image doit être au format 2:1 et large d'au moins 2048 px. `PanoramaService` la redessine, sans métadonnées, en trois tailles : 1024 px (80 Ko), 2048 px (500 Ko), 4096 px (1,5 Mo). Avec 12 pièces au plus, une visite pèse au maximum 25 Mo environ.
+- **Contrôle.** La visite est validée avec l'annonce. Ajouter ou supprimer une pièce renvoie l'annonce en validation ; changer un nom, un passage ou le plan, non. La date de capture, saisie par l'hôte, est affichée au client.
+- **Lecteur.** `shaders/panorama.frag` projette l'image ; `PanoramaCamera` refait le même calcul en Dart pour placer les passages. Un test compare les deux.
+- **Réseau lent.** L'aperçu s'affiche d'abord, puis l'image de 2048 px. Celle de 4096 px n'est demandée que si la précédente est arrivée en moins de 3 s et que le téléphone suit. Après 8 s, l'application propose les photos.
+- **Téléphone modeste.** Au-delà de 40 ms par trame en moyenne sur 120 trames, l'image de 4096 px est abandonnée.
+- **Cache.** `MediaCache` garde 150 Mo sur l'appareil et supprime les fichiers les moins récemment lus.
 
 ## Sécurité
 
