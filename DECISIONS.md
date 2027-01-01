@@ -16,8 +16,9 @@ Une ligne par décision. On n'efface pas une décision remplacée : on change so
 | P8 | 01/01/2027 | Modifier le contenu d'une annonce approuvée la renvoie en validation, et la masque pendant ce temps | Éviter qu'une annonce change après contrôle | Plus de travail de modération | Retenue en phase 3, à confirmer |
 | P9 | 01/01/2027 | 3 photos au minimum, 20 au maximum | Annonce utile sans envoi trop lourd | Seuil arbitraire | Retenue en phase 3, à confirmer |
 | P10 | 01/01/2027 | Visite facultative, 12 pièces au maximum, contrôlée avec l'annonce | Poids borné, une seule validation | Ajouter une pièce masque l'annonce jusqu'à validation | Retenue en phase 4, à confirmer |
-| P11 | 01/01/2027 | 3 demandes non payées au plus par client | Éviter qu'un compte bloque des dates | Seuil arbitraire | Retenue en phase 5, à confirmer |
-| P12 | 01/01/2027 | Dans l'application, le client annule seul avant paiement ; après, il passe par l'équipe | Les règles de remboursement ne sont pas définies | Travail manuel | Provisoire, à trancher avant la phase 6 |
+| P11 | 01/01/2027 | 3 demandes non payées au plus par client | Éviter qu'un compte bloque des dates | Un client très actif doit attendre | Validée |
+| P12 | 01/01/2027 | Annulation après paiement : règles existantes conservées. Le client passe par l'équipe ; l'administrateur annule ; pénalité de 50 % du total à moins de 24 h de l'arrivée | Continuité avec le site | Travail manuel ; les politiques flexible, modérée et stricte sont affichées mais ne changent rien au calcul | Validée |
+| P13 | 01/01/2027 | Sur le site aussi, le client paie après l'accord de l'hôte | Mêmes règles partout, pas de remboursement en cas de refus | Anciennes demandes déjà payées à traiter à la main | Validée |
 
 ## Technique
 
@@ -58,6 +59,4 @@ Une ligne par décision. On n'efface pas une décision remplacée : on change so
 | Visite 360° sur un téléphone de 2 à 3 Go de mémoire | Avant la publication |
 | Détection des téléphones lents : elle mesure le temps de calcul, pas l'écart entre trames, et peut manquer une puce graphique lente | Avant la publication |
 | Photographe professionnel : contact, prix, villes, déroulement | Avant d'afficher l'offre dans l'application |
-| Règles d'annulation après paiement : qui est remboursé, de combien, selon la politique | Avant la phase 6 |
-| Site web : faire payer après l'accord de l'hôte, comme dans l'application | À décider |
 | Paiement réel : clés de production, après l'avis juridique | Avant l'ouverture |

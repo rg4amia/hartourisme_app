@@ -89,7 +89,7 @@ Règles :
 
 **Paiement tardif ou en double.** La réservation est confirmée si les dates sont libres. Sinon la tentative est « à rembourser », affichée au client et listée par `bookings:audit`. Le remboursement se fait encore à la main chez Paystack.
 
-**Site web.** Il garde son parcours : sur approbation, il fait encore payer avant l'accord de l'hôte (état `pending`).
+**Site web.** Sur approbation, mêmes règles et même service que l'application (`BookingRequestService`) ; l'hôte répond et le client paie depuis leur tableau de bord. En réservation instantanée, le site garde son parcours : la réservation est créée une fois le paiement vérifié. L'état `pending` ne concerne plus que les anciennes demandes, déjà payées.
 
 **Anti-abus.** 3 demandes non payées au plus par client, car une demande retient des dates.
 
