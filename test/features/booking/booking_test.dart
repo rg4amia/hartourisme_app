@@ -20,7 +20,9 @@ Booking booking(
   BookingStatus status, {
   bool guest = true,
   bool refund = false,
+  bool canReview = false,
 }) => Booking(
+  canReview: canReview,
   id: 'b1',
   viewerIsGuest: guest,
   status: status,

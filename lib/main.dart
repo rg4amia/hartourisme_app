@@ -13,15 +13,20 @@ import 'core/media/photo_picker.dart';
 import 'core/network/api_client.dart';
 import 'core/network/media_cache.dart';
 import 'core/network/token_store.dart';
+import 'core/push/api_device_registry.dart';
+import 'core/push/firebase_push.dart';
 import 'core/storage/secure_store.dart';
 import 'core/widgets/app_map.dart';
 import 'features/auth/data/api_auth_repository.dart';
 import 'features/booking/data/api_booking_repository.dart';
+import 'features/favorites/data/api_favorites_repository.dart';
+import 'features/messaging/data/api_messaging_repository.dart';
+import 'features/reviews/data/api_review_repository.dart';
 import 'features/hosting/data/api_hosting_repository.dart';
 import 'features/listings/data/api_listing_repository.dart';
 import 'features/tour/data/api_tour_repository.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   LicenseRegistry.addLicense(() async* {
     for (final font in ['Inter', 'Epilogue']) {
@@ -41,6 +46,8 @@ void main() {
       () async => Directory('${(await getTemporaryDirectory()).path}/visites'),
     ),
   );
+  final push = await FirebasePush.start();
+
   runApp(
     HarTourismeApp(
       authRepository: ApiAuthRepository(
@@ -54,6 +61,11 @@ void main() {
       tourRepository: tours,
       hostTourRepository: tours,
       bookingRepository: ApiBookingRepository(api),
+      messagingRepository: ApiMessagingRepository(api),
+      reviewRepository: ApiReviewRepository(api),
+      favoritesRepository: ApiFavoritesRepository(api),
+      deviceRegistry: ApiDeviceRegistry(api),
+      pushService: push,
       photoPicker: const DevicePhotoPicker(),
       linkOpener: const DeviceLinkOpener(),
       motionSource: const DeviceMotionSource(),

@@ -1767,6 +1767,222 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Voir la suite'**
   String get loadMore;
+
+  /// No description provided for @tabMessages.
+  ///
+  /// In fr, this message translates to:
+  /// **'Messages'**
+  String get tabMessages;
+
+  /// No description provided for @conversation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conversation'**
+  String get conversation;
+
+  /// No description provided for @messagesGuestTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos messages'**
+  String get messagesGuestTitle;
+
+  /// No description provided for @messagesGuestBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connectez-vous pour écrire aux hôtes.'**
+  String get messagesGuestBody;
+
+  /// No description provided for @noMessagesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun message'**
+  String get noMessagesTitle;
+
+  /// No description provided for @noMessagesBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrivez à un hôte depuis la fiche de son logement.'**
+  String get noMessagesBody;
+
+  /// No description provided for @startConversation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrivez le premier message.'**
+  String get startConversation;
+
+  /// No description provided for @yourMessage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre message'**
+  String get yourMessage;
+
+  /// No description provided for @send.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer'**
+  String get send;
+
+  /// No description provided for @read.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lu'**
+  String get read;
+
+  /// No description provided for @contactsMasked.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avant le paiement, les numéros de téléphone et les e-mails sont masqués.'**
+  String get contactsMasked;
+
+  /// No description provided for @writeToHost.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrire à l’hôte'**
+  String get writeToHost;
+
+  /// No description provided for @writeToGuest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrire au client'**
+  String get writeToGuest;
+
+  /// No description provided for @reviews.
+  ///
+  /// In fr, this message translates to:
+  /// **'Avis'**
+  String get reviews;
+
+  /// No description provided for @leaveReview.
+  ///
+  /// In fr, this message translates to:
+  /// **'Donner mon avis'**
+  String get leaveReview;
+
+  /// No description provided for @yourReview.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre avis'**
+  String get yourReview;
+
+  /// No description provided for @publish.
+  ///
+  /// In fr, this message translates to:
+  /// **'Publier'**
+  String get publish;
+
+  /// No description provided for @favorites.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes favoris'**
+  String get favorites;
+
+  /// No description provided for @addFavorite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter aux favoris'**
+  String get addFavorite;
+
+  /// No description provided for @removeFavorite.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer des favoris'**
+  String get removeFavorite;
+
+  /// No description provided for @favoriteFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le favori n’a pas été enregistré.'**
+  String get favoriteFailed;
+
+  /// No description provided for @noFavoritesTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun favori'**
+  String get noFavoritesTitle;
+
+  /// No description provided for @noFavoritesBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez le cœur d’une annonce pour la retrouver ici.'**
+  String get noFavoritesBody;
+
+  /// No description provided for @reportProblem.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signaler un problème'**
+  String get reportProblem;
+
+  /// No description provided for @reportSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Signalement envoyé. Notre équipe vous recontacte.'**
+  String get reportSent;
+
+  /// No description provided for @reportReason.
+  ///
+  /// In fr, this message translates to:
+  /// **'Motif'**
+  String get reportReason;
+
+  /// No description provided for @reportDetails.
+  ///
+  /// In fr, this message translates to:
+  /// **'Décrivez le problème'**
+  String get reportDetails;
+
+  /// No description provided for @reasonListing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Logement non conforme'**
+  String get reasonListing;
+
+  /// No description provided for @reasonAccess.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accès au logement'**
+  String get reasonAccess;
+
+  /// No description provided for @reasonPayment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Paiement, caution ou solde'**
+  String get reasonPayment;
+
+  /// No description provided for @reasonBehaviour.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comportement'**
+  String get reasonBehaviour;
+
+  /// No description provided for @reasonOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'Autre'**
+  String get reasonOther;
+
+  /// No description provided for @errorReviewNotAllowed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un avis se laisse une seule fois, après le séjour.'**
+  String get errorReviewNotAllowed;
+
+  /// No description provided for @errorReportPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un signalement est déjà en cours pour cette réservation.'**
+  String get errorReportPending;
+
+  /// No description provided for @starCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 étoile} other{{count} étoiles}}'**
+  String starCount(int count);
+
+  /// No description provided for @minimumCharacters.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} caractères au moins'**
+  String minimumCharacters(int count);
 }
 
 class _AppLocalizationsDelegate

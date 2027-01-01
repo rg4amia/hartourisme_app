@@ -1,5 +1,7 @@
 abstract final class Routes {
   static const home = '/';
+  static const conversation = '/conversation';
+  static const favorites = '/favoris';
   static const login = '/connexion';
   static const register = '/inscription';
   static const forgotPassword = '/mot-de-passe-oublie';

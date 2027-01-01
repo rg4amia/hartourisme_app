@@ -1,6 +1,6 @@
 # Architecture
 
-Cible validée en phase 1. Le socle (phase 2), les annonces (phase 3), la visite 360° (phase 4) et la réservation en mode test (phase 5) sont en place : `core`, `auth`, `listings`, `hosting`, `tour`, `booking`, et côté API le compte, la réservation, le paiement, la recherche, l'espace hôte et les pièces à visiter. Le reste est à venir. Les choix et leurs raisons sont dans [DECISIONS.md](DECISIONS.md).
+Cible validée en phase 1. Le socle (phase 2), les annonces (phase 3), la visite 360° (phase 4) la réservation en mode test (phase 5) et la messagerie, les avis, les notifications, les litiges et les favoris (phase 6) sont en place : `core`, `auth`, `listings`, `hosting`, `tour`, `booking`, et côté API le compte, la réservation, le paiement, la recherche, l'espace hôte et les pièces à visiter. Le reste est à venir. Les choix et leurs raisons sont dans [DECISIONS.md](DECISIONS.md).
 
 ## Vue d'ensemble
 
@@ -27,7 +27,7 @@ lib/
     presentation/  pages, widgets, contrôleurs GetX, binding
 ```
 
-Fonctionnalités : `auth`, `listings` (recherche et fiche), `hosting` (espace hôte), `tour` (visite 360°), `booking` (réservation et paiement) ; à venir `messaging`, `reviews`, `favorites`.
+Fonctionnalités : `auth`, `listings` (recherche et fiche), `hosting` (espace hôte), `tour` (visite 360°), `booking` (réservation, paiement, litige), `messaging`, `reviews`, `favorites`.
 
 Règles :
 - `domain` n'importe ni Flutter, ni GetX, ni `data`. Un test en CI le vérifie.
@@ -78,8 +78,8 @@ Règles :
 | `pending_payment` | `expired` | délai de paiement dépassé |
 | `expired` | `confirmed` | paiement tardif, si les dates sont libres |
 | `pending_approval`, `pending_payment` | `cancelled` | retrait par le client, avant paiement |
-| `confirmed` | `completed` | fin du séjour (à venir, phase 6) |
-| `confirmed` | `cancelled` | par l'administrateur ; annulation par le client à définir (phase 6) |
+| `confirmed` | `completed` | lendemain du départ (`bookings:complete`, chaque heure) |
+| `confirmed` | `cancelled` | par l'administrateur  ; le client passe par l'équipe (P12) |
 
 **Dates.** Contrainte d'exclusion PostgreSQL sur le bien et `[arrivée, départ)`, pour les états `pending`, `pending_approval`, `pending_payment` et `confirmed`. `expires_at` borne la retenue : 15 minutes en instantané, 24 h pour la réponse de l'hôte, 12 h pour payer ensuite, jamais au-delà du jour d'arrivée. Une retenue dépassée ne compte plus, même avant le passage de `bookings:expire`.
 
@@ -92,6 +92,13 @@ Règles :
 **Site web.** Sur approbation, mêmes règles et même service que l'application (`BookingRequestService`) ; l'hôte répond et le client paie depuis leur tableau de bord. En réservation instantanée, le site garde son parcours : la réservation est créée une fois le paiement vérifié. L'état `pending` ne concerne plus que les anciennes demandes, déjà payées.
 
 **Anti-abus.** 3 demandes non payées au plus par client, car une demande retient des dates.
+
+## Après le séjour et autour
+
+- **Avis** : un par réservation, après le départ, par le même service pour le site et l'application (`ReviewService`).
+- **Messagerie** : `MessagingService`. Les coordonnées sont masquées à l'enregistrement tant qu'aucune réservation du couple logement et client n'est payée. Un e-mail et une notification partent au premier message non lu.
+- **Notifications** : `PushChannel` envoie après la réponse. Sans `FCM_CREDENTIALS`, rien ne part.
+- **Litiges** : un signalement par réservation et par personne à la fois, traité dans les signalements du back-office. `RefundService` inscrit les remboursements au journal, sans dépasser le montant reçu.
 
 ## Argent
 

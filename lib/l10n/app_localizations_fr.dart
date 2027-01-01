@@ -1031,4 +1031,127 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get loadMore => 'Voir la suite';
+
+  @override
+  String get tabMessages => 'Messages';
+
+  @override
+  String get conversation => 'Conversation';
+
+  @override
+  String get messagesGuestTitle => 'Vos messages';
+
+  @override
+  String get messagesGuestBody => 'Connectez-vous pour écrire aux hôtes.';
+
+  @override
+  String get noMessagesTitle => 'Aucun message';
+
+  @override
+  String get noMessagesBody =>
+      'Écrivez à un hôte depuis la fiche de son logement.';
+
+  @override
+  String get startConversation => 'Écrivez le premier message.';
+
+  @override
+  String get yourMessage => 'Votre message';
+
+  @override
+  String get send => 'Envoyer';
+
+  @override
+  String get read => 'Lu';
+
+  @override
+  String get contactsMasked =>
+      'Avant le paiement, les numéros de téléphone et les e-mails sont masqués.';
+
+  @override
+  String get writeToHost => 'Écrire à l’hôte';
+
+  @override
+  String get writeToGuest => 'Écrire au client';
+
+  @override
+  String get reviews => 'Avis';
+
+  @override
+  String get leaveReview => 'Donner mon avis';
+
+  @override
+  String get yourReview => 'Votre avis';
+
+  @override
+  String get publish => 'Publier';
+
+  @override
+  String get favorites => 'Mes favoris';
+
+  @override
+  String get addFavorite => 'Ajouter aux favoris';
+
+  @override
+  String get removeFavorite => 'Retirer des favoris';
+
+  @override
+  String get favoriteFailed => 'Le favori n’a pas été enregistré.';
+
+  @override
+  String get noFavoritesTitle => 'Aucun favori';
+
+  @override
+  String get noFavoritesBody =>
+      'Touchez le cœur d’une annonce pour la retrouver ici.';
+
+  @override
+  String get reportProblem => 'Signaler un problème';
+
+  @override
+  String get reportSent => 'Signalement envoyé. Notre équipe vous recontacte.';
+
+  @override
+  String get reportReason => 'Motif';
+
+  @override
+  String get reportDetails => 'Décrivez le problème';
+
+  @override
+  String get reasonListing => 'Logement non conforme';
+
+  @override
+  String get reasonAccess => 'Accès au logement';
+
+  @override
+  String get reasonPayment => 'Paiement, caution ou solde';
+
+  @override
+  String get reasonBehaviour => 'Comportement';
+
+  @override
+  String get reasonOther => 'Autre';
+
+  @override
+  String get errorReviewNotAllowed =>
+      'Un avis se laisse une seule fois, après le séjour.';
+
+  @override
+  String get errorReportPending =>
+      'Un signalement est déjà en cours pour cette réservation.';
+
+  @override
+  String starCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count étoiles',
+      one: '1 étoile',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String minimumCharacters(int count) {
+    return '$count caractères au moins';
+  }
 }

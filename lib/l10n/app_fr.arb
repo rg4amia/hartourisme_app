@@ -539,5 +539,55 @@
     }
   },
   "confirmEmail": "Confirmer mon adresse",
-  "loadMore": "Voir la suite"
+  "loadMore": "Voir la suite",
+  "tabMessages": "Messages",
+  "conversation": "Conversation",
+  "messagesGuestTitle": "Vos messages",
+  "messagesGuestBody": "Connectez-vous pour écrire aux hôtes.",
+  "noMessagesTitle": "Aucun message",
+  "noMessagesBody": "Écrivez à un hôte depuis la fiche de son logement.",
+  "startConversation": "Écrivez le premier message.",
+  "yourMessage": "Votre message",
+  "send": "Envoyer",
+  "read": "Lu",
+  "contactsMasked": "Avant le paiement, les numéros de téléphone et les e-mails sont masqués.",
+  "writeToHost": "Écrire à l’hôte",
+  "writeToGuest": "Écrire au client",
+  "reviews": "Avis",
+  "leaveReview": "Donner mon avis",
+  "yourReview": "Votre avis",
+  "publish": "Publier",
+  "favorites": "Mes favoris",
+  "addFavorite": "Ajouter aux favoris",
+  "removeFavorite": "Retirer des favoris",
+  "favoriteFailed": "Le favori n’a pas été enregistré.",
+  "noFavoritesTitle": "Aucun favori",
+  "noFavoritesBody": "Touchez le cœur d’une annonce pour la retrouver ici.",
+  "reportProblem": "Signaler un problème",
+  "reportSent": "Signalement envoyé. Notre équipe vous recontacte.",
+  "reportReason": "Motif",
+  "reportDetails": "Décrivez le problème",
+  "reasonListing": "Logement non conforme",
+  "reasonAccess": "Accès au logement",
+  "reasonPayment": "Paiement, caution ou solde",
+  "reasonBehaviour": "Comportement",
+  "reasonOther": "Autre",
+  "errorReviewNotAllowed": "Un avis se laisse une seule fois, après le séjour.",
+  "errorReportPending": "Un signalement est déjà en cours pour cette réservation.",
+  "starCount": "{count, plural, =1{1 étoile} other{{count} étoiles}}",
+  "@starCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "minimumCharacters": "{count} caractères au moins",
+  "@minimumCharacters": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

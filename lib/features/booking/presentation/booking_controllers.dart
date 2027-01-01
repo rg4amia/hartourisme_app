@@ -183,6 +183,13 @@ class BookingController extends SubmitController with WidgetsBindingObserver {
   Future<void> reject(String reason) =>
       _act(() => _bookings.reject(id, reason: reason.isEmpty ? null : reason));
 
+  /// Rend `true` si le signalement est parti.
+  Future<bool> report(String reason, String description) async =>
+      await run(
+        () => _bookings.report(id, reason: reason, description: description),
+      ) !=
+      null;
+
   Future<void> openReceipt() async {
     linkFailed.value = false;
     final file = await run(() => _bookings.receipt(id));

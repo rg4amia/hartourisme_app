@@ -8,9 +8,13 @@ import '../../../core/widgets/money.dart';
 import '../../../core/widgets/notice.dart';
 import '../../../core/widgets/submit_button.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../messaging/domain/messaging_repository.dart';
+import '../../messaging/presentation/contact_button.dart';
+import '../../reviews/presentation/review_dialog.dart';
 import '../domain/booking.dart';
 import 'booking_controllers.dart';
 import 'booking_texts.dart';
+import 'report_dialog.dart';
 
 class BookingDetailPage extends GetView<BookingController> {
   const BookingDetailPage({super.key});
@@ -118,6 +122,28 @@ class BookingDetailPage extends GetView<BookingController> {
             child: Text(l10n.rejectRequest),
           ),
         ],
+        if (stay.canReview) ...[
+          FilledButton.icon(
+            onPressed: () async {
+              if (await showReviewDialog(context, stay.id)) {
+                await controller.reload();
+              }
+            },
+            icon: const Icon(Icons.star_border),
+            label: Text(l10n.leaveReview),
+          ),
+          const SizedBox(height: Space.sm),
+        ],
+        ContactButton(
+          label: stay.viewerIsGuest ? l10n.writeToHost : l10n.writeToGuest,
+          open: () => Get.find<MessagingRepository>().openForBooking(stay.id),
+        ),
+        const SizedBox(height: Space.sm),
+        if (stay.isPaid)
+          TextButton(
+            onPressed: busy ? null : () => _report(context, l10n),
+            child: Text(l10n.reportProblem),
+          ),
         if (stay.viewerIsGuest && stay.isPaid)
           OutlinedButton.icon(
             onPressed: busy ? null : controller.openReceipt,
@@ -131,6 +157,18 @@ class BookingDetailPage extends GetView<BookingController> {
           ),
       ],
     );
+  }
+
+  Future<void> _report(BuildContext context, AppLocalizations l10n) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final report = await showDialog<(String, String)>(
+      context: context,
+      builder: (_) => const ReportDialog(),
+    );
+    if (report == null) return;
+    if (await controller.report(report.$1, report.$2)) {
+      messenger.showSnackBar(SnackBar(content: Text(l10n.reportSent)));
+    }
   }
 
   String? _explanation(AppLocalizations l10n, Booking stay) {

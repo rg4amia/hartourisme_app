@@ -96,6 +96,7 @@ class Booking {
     required this.city,
     required this.streetAddress,
     required this.photoUrl,
+    this.canReview = false,
   });
 
   final String id;
@@ -124,6 +125,9 @@ class Booking {
   /// Connue après confirmation seulement.
   final String? streetAddress;
   final String? photoUrl;
+
+  /// Décidé par le serveur : séjour passé, sans avis.
+  final bool canReview;
 
   bool get canPay => viewerIsGuest && status == BookingStatus.pendingPayment;
 

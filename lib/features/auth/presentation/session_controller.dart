@@ -35,9 +35,13 @@ class SessionController extends GetxController {
     user.value = value;
   }
 
+  /// Ce qui doit partir tant que la session est encore ouverte.
+  Future<void> Function()? beforeLogOut;
+
   Future<void> logOut() async {
     loggingOut.value = true;
     _restoreSubscription?.cancel();
+    await beforeLogOut?.call();
     await _logOut();
     user.value = null;
     loggingOut.value = false;

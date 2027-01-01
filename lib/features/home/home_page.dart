@@ -7,6 +7,8 @@ import '../auth/presentation/profile_tab.dart';
 import '../booking/presentation/booking_controllers.dart';
 import '../booking/presentation/booking_lists.dart';
 import '../listings/presentation/explore_tab.dart';
+import '../messaging/presentation/messages_tab.dart';
+import '../messaging/presentation/messaging_controllers.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -25,7 +27,12 @@ class _HomePageState extends State<HomePage> {
       body: SafeArea(
         child: IndexedStack(
           index: _tab,
-          children: [const ExploreTab(), const TripsTab(), const ProfileTab()],
+          children: [
+            const ExploreTab(),
+            const TripsTab(),
+            const MessagesTab(),
+            const ProfileTab(),
+          ],
         ),
       ),
       bottomNavigationBar: NavigationBar(
@@ -33,6 +40,7 @@ class _HomePageState extends State<HomePage> {
         onDestinationSelected: (index) {
           setState(() => _tab = index);
           if (index == 1) Get.find<TripsController>().show();
+          if (index == 2) Get.find<ConversationListController>().show();
         },
         destinations: [
           NavigationDestination(
@@ -42,6 +50,10 @@ class _HomePageState extends State<HomePage> {
           NavigationDestination(
             icon: const Icon(Icons.luggage_outlined),
             label: l10n.tabTrips,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.chat_bubble_outline),
+            label: l10n.tabMessages,
           ),
           NavigationDestination(
             icon: const Icon(Icons.person_outline),

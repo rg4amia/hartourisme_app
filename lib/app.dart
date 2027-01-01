@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 
 import 'core/media/motion_source.dart';
 import 'core/media/photo_picker.dart';
+import 'core/push/push_service.dart';
 import 'core/routing/routes.dart';
 import 'core/theme/app_theme.dart';
 import 'core/widgets/app_map.dart';
@@ -15,6 +16,14 @@ import 'features/auth/presentation/register_page.dart';
 import 'features/auth/presentation/session_controller.dart';
 import 'features/auth/presentation/verify_email_page.dart';
 import 'features/booking/domain/booking_repository.dart';
+import 'features/favorites/domain/favorites_repository.dart';
+import 'features/favorites/presentation/favorites_controller.dart';
+import 'features/favorites/presentation/favorites_page.dart';
+import 'features/messaging/domain/messaging_repository.dart';
+import 'features/messaging/presentation/conversation_page.dart';
+import 'features/messaging/presentation/messaging_controllers.dart';
+import 'features/messaging/presentation/push_coordinator.dart';
+import 'features/reviews/domain/review_repository.dart';
 import 'features/booking/presentation/booking_controllers.dart';
 import 'features/booking/presentation/booking_lists.dart';
 import 'features/booking/presentation/booking_page.dart';
@@ -44,6 +53,11 @@ class HarTourismeApp extends StatelessWidget {
     required this.tourRepository,
     required this.hostTourRepository,
     required this.bookingRepository,
+    required this.messagingRepository,
+    required this.reviewRepository,
+    required this.favoritesRepository,
+    required this.deviceRegistry,
+    this.pushService = const NoPush(),
     required this.photoPicker,
     required this.linkOpener,
     required this.motionSource,
@@ -56,6 +70,11 @@ class HarTourismeApp extends StatelessWidget {
   final VirtualTourRepository tourRepository;
   final HostTourRepository hostTourRepository;
   final BookingRepository bookingRepository;
+  final MessagingRepository messagingRepository;
+  final ReviewRepository reviewRepository;
+  final FavoritesRepository favoritesRepository;
+  final DeviceRegistry deviceRegistry;
+  final PushService pushService;
   final PhotoPicker photoPicker;
   final LinkOpener linkOpener;
   final MotionSource motionSource;
@@ -81,6 +100,20 @@ class HarTourismeApp extends StatelessWidget {
       Get.put<BookingRepository>(bookingRepository, permanent: true);
       Get.put<LinkOpener>(linkOpener, permanent: true);
       Get.put(TripsController(bookingRepository, Get.find()), permanent: true);
+      Get.put<MessagingRepository>(messagingRepository, permanent: true);
+      Get.put<ReviewRepository>(reviewRepository, permanent: true);
+      Get.put(
+        ConversationListController(messagingRepository, Get.find()),
+        permanent: true,
+      );
+      Get.put(
+        FavoritesController(favoritesRepository, Get.find()),
+        permanent: true,
+      );
+      Get.put(
+        PushCoordinator(pushService, deviceRegistry, Get.find()),
+        permanent: true,
+      );
       Get.put<MotionSource>(motionSource, permanent: true);
       Get.put(mapTiles, permanent: true);
       Get.put(ListingSearchController(listingRepository), permanent: true);
@@ -108,6 +141,15 @@ class HarTourismeApp extends StatelessWidget {
         page: () => const VerifyEmailPage(),
         binding: VerifyEmailBinding(),
       ),
+      GetPage(
+        name: Routes.conversation,
+        page: () => const ConversationPage(),
+        binding: BindingsBuilder(() {
+          final arguments = Get.arguments as ConversationArguments;
+          Get.lazyPut(() => ConversationController(Get.find(), arguments.id));
+        }),
+      ),
+      GetPage(name: Routes.favorites, page: () => const FavoritesPage()),
       GetPage(
         name: Routes.listing,
         page: () => const ListingDetailPage(),

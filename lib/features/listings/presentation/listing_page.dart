@@ -12,6 +12,10 @@ import '../../../core/widgets/money.dart';
 import '../../../core/widgets/network_photo.dart';
 import '../../../l10n/app_localizations.dart';
 import '../../auth/presentation/session_controller.dart';
+import '../../favorites/presentation/favorite_button.dart';
+import '../../messaging/domain/messaging_repository.dart';
+import '../../messaging/presentation/contact_button.dart';
+import '../../reviews/presentation/reviews_section.dart';
 import '../domain/listing.dart';
 import 'listing_search_controller.dart';
 
@@ -32,7 +36,7 @@ class ListingDetailPage extends GetView<ListingController> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(),
+    appBar: AppBar(actions: [FavoriteButton(controller.id)]),
     bottomNavigationBar: Obx(
       () => controller.listing.value is Loaded<Listing>
           ? SafeArea(
@@ -188,6 +192,12 @@ class _Details extends StatelessWidget {
                     ),
                   ),
                 ]),
+              ReviewsSection(summary.id),
+              ContactButton(
+                label: l10n.writeToHost,
+                open: () =>
+                    Get.find<MessagingRepository>().openForListing(summary.id),
+              ),
               if (listing.hostFirstName case final name?)
                 _Section(l10n.host, [
                   ListTile(

@@ -80,4 +80,16 @@ class ApiBookingRepository implements BookingRepository {
     data: {'reason': ?reason},
     parse: bookingFrom,
   );
+
+  @override
+  Future<Result<void>> report(
+    String id, {
+    required String reason,
+    required String description,
+  }) => _api.send<void>(
+    'POST',
+    'bookings/$id/reports',
+    data: {'reason': reason, 'description': description},
+    parse: (_) {},
+  );
 }

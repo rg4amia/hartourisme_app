@@ -1,4 +1,11 @@
 import 'package:hartourisme_app/app.dart';
+import 'package:hartourisme_app/core/error/failure.dart';
+import 'package:hartourisme_app/core/push/push_service.dart';
+import 'package:hartourisme_app/features/favorites/domain/favorites_repository.dart';
+import 'package:hartourisme_app/features/messaging/domain/conversation.dart';
+import 'package:hartourisme_app/features/messaging/domain/messaging_repository.dart';
+import 'package:hartourisme_app/features/reviews/domain/review.dart';
+import 'package:hartourisme_app/features/reviews/domain/review_repository.dart';
 import 'package:hartourisme_app/core/error/result.dart';
 import 'package:hartourisme_app/core/media/link_opener.dart';
 import 'package:hartourisme_app/core/media/motion_source.dart';
@@ -241,6 +248,106 @@ HostListing hostListing({Set<MissingItem> missing = const {}}) => HostListing(
   photos: const [],
 );
 
+class FakeMessaging implements MessagingRepository {
+  final thread = <Message>[];
+  Failure? sendFailure;
+
+  Conversation get conversation => Conversation(
+    id: 'c1',
+    listingTitle: 'Studio Riviera',
+    thumbnailUrl: null,
+    counterpartName: 'Yao',
+    unread: 0,
+    contactsUnlocked: false,
+    lastMessage: thread.lastOrNull,
+  );
+
+  @override
+  Future<Result<List<Conversation>>> conversations() async =>
+      Success([conversation]);
+  @override
+  Future<Result<Conversation>> openForListing(String listingId) async =>
+      Success(conversation);
+  @override
+  Future<Result<Conversation>> openForBooking(String bookingId) async =>
+      Success(conversation);
+  @override
+  Future<Result<List<Message>>> messages(String conversationId) async =>
+      Success([...thread]);
+
+  @override
+  Future<Result<Message>> send(String conversationId, String body) async {
+    if (sendFailure case final failure?) return Failed(failure);
+    final message = Message(
+      id: '${thread.length}',
+      body: body,
+      isMine: true,
+      isRead: false,
+      sentAt: DateTime(2027, 1, 2, 10),
+    );
+    thread.add(message);
+    return Success(message);
+  }
+}
+
+class FakeReviews implements ReviewRepository {
+  List<Review> items = const [];
+  final published = <(String, int, String)>[];
+
+  @override
+  Future<Result<List<Review>>> forListing(String listingId) async =>
+      Success(items);
+
+  @override
+  Future<Result<void>> publish(
+    String bookingId, {
+    required int rating,
+    required String comment,
+  }) async {
+    published.add((bookingId, rating, comment));
+    return const Success(null);
+  }
+}
+
+class FakeFavorites implements FavoritesRepository {
+  final ids = <String>{};
+  bool works = true;
+
+  @override
+  Future<Result<List<ListingSummary>>> all() async =>
+      Success([for (final id in ids) summary(id)]);
+  @override
+  Future<Result<void>> add(String listingId) async {
+    if (!works) return const Failed(NetworkFailure());
+    ids.add(listingId);
+    return const Success(null);
+  }
+
+  @override
+  Future<Result<void>> remove(String listingId) async {
+    if (!works) return const Failed(NetworkFailure());
+    ids.remove(listingId);
+    return const Success(null);
+  }
+}
+
+class FakeDevices implements DeviceRegistry {
+  final calls = <String>[];
+
+  @override
+  Future<void> register(String token, String platform) async =>
+      calls.add('register $token $platform');
+  @override
+  Future<void> unregister(String token) async => calls.add('unregister $token');
+}
+
+class FakePush extends NoPush {
+  const FakePush();
+
+  @override
+  Future<String?> token() async => 'jeton';
+}
+
 HarTourismeApp testApp({
   required AuthRepository auth,
   ListingRepository? listings,
@@ -250,6 +357,11 @@ HarTourismeApp testApp({
   MotionSource? motion,
   BookingRepository? bookings,
   LinkOpener? links,
+  FakeMessaging? messaging,
+  FakeReviews? reviews,
+  FakeFavorites? favorites,
+  FakeDevices? devices,
+  PushService? push,
 }) => HarTourismeApp(
   authRepository: auth,
   listingRepository: listings ?? FakeListings(),
@@ -257,6 +369,11 @@ HarTourismeApp testApp({
   tourRepository: tours ?? FakeTours(),
   hostTourRepository: tours ?? FakeTours(),
   bookingRepository: bookings ?? MockBookings(),
+  messagingRepository: messaging ?? FakeMessaging(),
+  reviewRepository: reviews ?? FakeReviews(),
+  favoritesRepository: favorites ?? FakeFavorites(),
+  deviceRegistry: devices ?? FakeDevices(),
+  pushService: push ?? const NoPush(),
   photoPicker: picker ?? FakePicker(),
   linkOpener: links ?? FakeLinks(),
   motionSource: motion ?? FakeMotion(),

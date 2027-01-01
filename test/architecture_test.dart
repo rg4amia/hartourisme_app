@@ -11,7 +11,7 @@ void main() {
     expect(files, isNotEmpty);
 
     final allowed = RegExp(
-      r"^import '(dart:(async|core|collection|math)|\.\./\.\./\.\./core/error/[a-z_]+\.dart|[a-z_]+\.dart)';$",
+      r"^import '(dart:(async|core|collection|math)|\.\./\.\./\.\./core/error/[a-z_]+\.dart|\.\./\.\./[a-z_]+/domain/[a-z_]+\.dart|[a-z_]+\.dart)';$",
     );
     for (final file in files) {
       for (final line in file.readAsLinesSync()) {

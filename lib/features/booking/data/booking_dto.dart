@@ -87,5 +87,6 @@ Booking _booking(Map<String, dynamic> json) {
     city: listing['city'] as String?,
     streetAddress: listing['street_address'] as String?,
     photoUrl: listing['photo_url'] as String?,
+    canReview: json['can_review'] as bool? ?? false,
   );
 }

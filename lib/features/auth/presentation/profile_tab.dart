@@ -67,6 +67,14 @@ class ProfileTab extends StatelessWidget {
             trailing: const Icon(Icons.chevron_right),
             onTap: () => Get.toNamed(Routes.hostListings),
           ),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            enabled: user.emailVerified,
+            leading: const Icon(Icons.favorite_border),
+            title: Text(l10n.favorites),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Get.toNamed<void>(Routes.favorites),
+          ),
           if (user.isHost)
             ListTile(
               contentPadding: EdgeInsets.zero,

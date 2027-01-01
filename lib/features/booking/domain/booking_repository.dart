@@ -25,6 +25,13 @@ abstract interface class BookingRepository {
 
   Future<Result<Uri>> receipt(String id);
 
+  /// Litige, suivi par l'équipe au back-office.
+  Future<Result<void>> report(
+    String id, {
+    required String reason,
+    required String description,
+  });
+
   Future<Result<BookingPage>> received({int page = 1});
 
   Future<Result<Booking>> accept(String id);

@@ -19,6 +19,9 @@ Une ligne par décision. On n'efface pas une décision remplacée : on change so
 | P11 | 01/01/2027 | 3 demandes non payées au plus par client | Éviter qu'un compte bloque des dates | Un client très actif doit attendre | Validée |
 | P12 | 01/01/2027 | Annulation après paiement : règles existantes conservées. Le client passe par l'équipe ; l'administrateur annule ; pénalité de 50 % du total à moins de 24 h de l'arrivée | Continuité avec le site | Travail manuel ; les politiques flexible, modérée et stricte sont affichées mais ne changent rien au calcul | Validée |
 | P13 | 01/01/2027 | Sur le site aussi, le client paie après l'accord de l'hôte | Mêmes règles partout, pas de remboursement en cas de refus | Anciennes demandes déjà payées à traiter à la main | Validée |
+| P14 | 01/01/2027 | On peut écrire à l'hôte avant de réserver ; numéros et e-mails masqués jusqu'à un paiement | Limiter le contournement de la commission | Contournable en écrivant les chiffres en lettres | Validée |
+| P15 | 01/01/2027 | Remboursement fait à la main chez Paystack, puis saisi au back-office | Aucun argent ne part du logiciel | Double saisie ; un oubli fausse le journal | Validée |
+| P16 | 01/01/2027 | Les favoris entrent en phase 6 | Au cahier des charges, absents du plan | | Validée |
 
 ## Technique
 
@@ -45,6 +48,11 @@ Une ligne par décision. On n'efface pas une décision remplacée : on change so
 | T19 | 01/01/2027 | La réservation est créée avant le paiement et porte la retenue des dates | Un seul endroit retient les dates ; plusieurs tentatives de paiement possibles | Codée, non déployée |
 | T20 | 01/01/2027 | Chaque paiement de réservation est relu chez Paystack avant confirmation, même après un webhook signé | Exigence du cahier des charges | Codée, non déployée |
 | T21 | 01/01/2027 | Page de paiement dans le navigateur (`url_launcher` 6.3), pas dans une WebView | L'application ne voit pas ce que le client saisit | Codée |
+| T22 | 01/01/2027 | Un fil par logement et par client (`conversations`), commun au site et à l'application | Une question avant réservation n'a pas de réservation | Codée, non déployée |
+| T23 | 01/01/2027 | Pas de temps réel dans l'application : actualisation toutes les 10 s sur le fil ouvert | Pas de processus Reverb à faire tourner | Codée |
+| T24 | 01/01/2027 | Notifications par FCM HTTP v1 sans paquet serveur ; application configurée par variables de compilation, Android seulement | Compile et fonctionne sans projet Firebase | Codée, jamais essayée avec un vrai projet |
+| T25 | 01/01/2027 | `firebase_messaging` 17.2 : `getToken`, déprécié, plutôt que l'identifiant d'installation | La nouvelle voie est désactivée par défaut et change l'envoi | Codée |
+| T26 | 01/01/2027 | iOS 15 minimum (au lieu de 13) | Imposé par Firebase | Codée |
 
 ## Points ouverts
 
@@ -60,3 +68,4 @@ Une ligne par décision. On n'efface pas une décision remplacée : on change so
 | Détection des téléphones lents : elle mesure le temps de calcul, pas l'écart entre trames, et peut manquer une puce graphique lente | Avant la publication |
 | Photographe professionnel : contact, prix, villes, déroulement | Avant d'afficher l'offre dans l'application |
 | Paiement réel : clés de production, après l'avis juridique | Avant l'ouverture |
+| Projet Firebase (puis compte Apple Developer pour l'iPhone) et essai d'une notification réelle | Pour clore la phase 6 |

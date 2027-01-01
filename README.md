@@ -44,6 +44,8 @@ Le test affiche le temps de calcul des trames et l'écart entre deux trames affi
 
 Paiement : les clés Paystack de test (`sk_test_`, `pk_test_`) se mettent dans le `.env` du serveur, jamais dans l'application. En local, Paystack ne peut pas joindre le webhook : l'application demande au serveur de vérifier. En production, le planificateur Laravel doit tourner (`bookings:expire` chaque minute, `payments:reconcile` chaque jour).
 
+Notifications (Android) : ajouter `FIREBASE_API_KEY`, `FIREBASE_APP_ID`, `FIREBASE_SENDER_ID` et `FIREBASE_PROJECT_ID` au fichier de `config/` (valeurs de la console Firebase), et sur le serveur `FCM_CREDENTIALS`, chemin du compte de service gardé hors du dépôt. Sans ces valeurs, l'application fonctionne sans notifications. Le planificateur lance aussi `bookings:complete` chaque heure.
+
 `MAP_TILE_URL` remplace le fond de carte. Par défaut : OpenStreetMap, sans garantie de service ; prévoir un fournisseur avant la mise en production.
 
 L'adresse de préproduction dans `config/staging.json` est provisoire : ce serveur n'existe pas encore.
