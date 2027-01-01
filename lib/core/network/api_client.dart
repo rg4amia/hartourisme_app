@@ -104,6 +104,8 @@ class ApiClient {
         for (final MapEntry(:key, :value) in errors.entries)
           if (value case [final String first, ...]) '$key': first,
     }),
+    503 when body['code'] == 'payment_unavailable' =>
+      const PaymentUnavailableFailure(),
     429 => const TooManyRequestsFailure(),
     _ => const ServerFailure(),
   };

@@ -1341,6 +1341,432 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{count, plural, =0{Aucun passage} =1{1 passage} other{{count} passages}}'**
   String linkCount(int count);
+
+  /// No description provided for @tabTrips.
+  ///
+  /// In fr, this message translates to:
+  /// **'Séjours'**
+  String get tabTrips;
+
+  /// No description provided for @reserve.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réserver'**
+  String get reserve;
+
+  /// No description provided for @booking.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservation'**
+  String get booking;
+
+  /// No description provided for @chooseDates.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir les dates'**
+  String get chooseDates;
+
+  /// No description provided for @datesNotFree.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ces dates ne sont pas toutes libres. Choisissez une autre période.'**
+  String get datesNotFree;
+
+  /// No description provided for @fewerGuests.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un voyageur de moins'**
+  String get fewerGuests;
+
+  /// No description provided for @moreGuests.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un voyageur de plus'**
+  String get moreGuests;
+
+  /// No description provided for @priceAfterDates.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez vos dates pour voir le prix complet.'**
+  String get priceAfterDates;
+
+  /// No description provided for @cleaningFee.
+  ///
+  /// In fr, this message translates to:
+  /// **'Frais de ménage'**
+  String get cleaningFee;
+
+  /// No description provided for @optionsTotal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Services'**
+  String get optionsTotal;
+
+  /// No description provided for @totalPrice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Total du séjour'**
+  String get totalPrice;
+
+  /// No description provided for @depositNow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Acompte, à payer dans l’application'**
+  String get depositNow;
+
+  /// No description provided for @balanceToHost.
+  ///
+  /// In fr, this message translates to:
+  /// **'Solde, à régler à l’hôte'**
+  String get balanceToHost;
+
+  /// No description provided for @securityDeposit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Caution, à régler à l’hôte'**
+  String get securityDeposit;
+
+  /// No description provided for @securityDepositHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'La caution n’est pas comprise dans le total. L’hôte vous la rend après le séjour.'**
+  String get securityDepositHelp;
+
+  /// No description provided for @messageToHost.
+  ///
+  /// In fr, this message translates to:
+  /// **'Message pour l’hôte'**
+  String get messageToHost;
+
+  /// No description provided for @instantHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les dates sont gardées 15 minutes, le temps de payer l’acompte.'**
+  String get instantHelp;
+
+  /// No description provided for @approvalHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’hôte a 24 heures pour répondre. Vous ne payez qu’après son accord.'**
+  String get approvalHelp;
+
+  /// No description provided for @continueToPayment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer vers le paiement'**
+  String get continueToPayment;
+
+  /// No description provided for @sendRequest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer la demande'**
+  String get sendRequest;
+
+  /// No description provided for @optionIncluded.
+  ///
+  /// In fr, this message translates to:
+  /// **'Compris'**
+  String get optionIncluded;
+
+  /// No description provided for @bookingPendingApproval.
+  ///
+  /// In fr, this message translates to:
+  /// **'En attente de l’hôte'**
+  String get bookingPendingApproval;
+
+  /// No description provided for @bookingPendingPayment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Acompte à payer'**
+  String get bookingPendingPayment;
+
+  /// No description provided for @bookingPaidAwaitingHost.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payée, en attente de l’hôte'**
+  String get bookingPaidAwaitingHost;
+
+  /// No description provided for @bookingConfirmed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmée'**
+  String get bookingConfirmed;
+
+  /// No description provided for @bookingCompleted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Terminée'**
+  String get bookingCompleted;
+
+  /// No description provided for @bookingCancelled.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annulée'**
+  String get bookingCancelled;
+
+  /// No description provided for @bookingExpired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Expirée'**
+  String get bookingExpired;
+
+  /// No description provided for @checkingPayment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérification du paiement… Si vous payez par mobile money, validez la demande sur votre téléphone.'**
+  String get checkingPayment;
+
+  /// No description provided for @checkPayment.
+  ///
+  /// In fr, this message translates to:
+  /// **'J’ai payé, vérifier'**
+  String get checkPayment;
+
+  /// No description provided for @linkFailed.
+  ///
+  /// In fr, this message translates to:
+  /// **'Impossible d’ouvrir la page. Vérifiez qu’un navigateur est installé, puis réessayez.'**
+  String get linkFailed;
+
+  /// No description provided for @acceptRequest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accepter'**
+  String get acceptRequest;
+
+  /// No description provided for @rejectRequest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refuser'**
+  String get rejectRequest;
+
+  /// No description provided for @rejectTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Refuser cette demande ?'**
+  String get rejectTitle;
+
+  /// No description provided for @rejectReason.
+  ///
+  /// In fr, this message translates to:
+  /// **'Motif (facultatif)'**
+  String get rejectReason;
+
+  /// No description provided for @openReceipt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvrir le reçu'**
+  String get openReceipt;
+
+  /// No description provided for @withdrawRequest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer ma demande'**
+  String get withdrawRequest;
+
+  /// No description provided for @withdrawTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer cette demande ?'**
+  String get withdrawTitle;
+
+  /// No description provided for @withdrawBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les dates seront libérées. Si vous avez déjà payé, la réservation sera confirmée à la place.'**
+  String get withdrawBody;
+
+  /// No description provided for @keepBooking.
+  ///
+  /// In fr, this message translates to:
+  /// **'Revenir'**
+  String get keepBooking;
+
+  /// No description provided for @refundPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre paiement est arrivé trop tard : les dates ne sont plus libres. Notre équipe doit vous rembourser.'**
+  String get refundPending;
+
+  /// No description provided for @expiredHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le délai est dépassé et les dates ont été libérées. Vous pouvez refaire une demande.'**
+  String get expiredHelp;
+
+  /// No description provided for @tripsGuestTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos séjours'**
+  String get tripsGuestTitle;
+
+  /// No description provided for @tripsGuestBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connectez-vous pour réserver et retrouver vos séjours.'**
+  String get tripsGuestBody;
+
+  /// No description provided for @noTripsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun séjour'**
+  String get noTripsTitle;
+
+  /// No description provided for @noTripsBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vos demandes et vos réservations apparaîtront ici.'**
+  String get noTripsBody;
+
+  /// No description provided for @receivedBookings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservations reçues'**
+  String get receivedBookings;
+
+  /// No description provided for @noReceivedTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune réservation'**
+  String get noReceivedTitle;
+
+  /// No description provided for @noReceivedBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les demandes de vos clients apparaîtront ici.'**
+  String get noReceivedBody;
+
+  /// No description provided for @refresh.
+  ///
+  /// In fr, this message translates to:
+  /// **'Actualiser'**
+  String get refresh;
+
+  /// No description provided for @errorOwnListing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous ne pouvez pas réserver votre propre logement.'**
+  String get errorOwnListing;
+
+  /// No description provided for @errorTooManyPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous avez déjà 3 demandes en cours. Payez-en ou retirez-en une d’abord.'**
+  String get errorTooManyPending;
+
+  /// No description provided for @errorPriceChanged.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le prix vient de changer. Vérifiez le nouveau total avant de continuer.'**
+  String get errorPriceChanged;
+
+  /// No description provided for @errorBookingChanged.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette réservation a changé d’état. Voici son état actuel.'**
+  String get errorBookingChanged;
+
+  /// No description provided for @errorPayment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le service de paiement ne répond pas. Réessayez dans un instant.'**
+  String get errorPayment;
+
+  /// No description provided for @stayDates.
+  ///
+  /// In fr, this message translates to:
+  /// **'Du {from} au {to}'**
+  String stayDates(String from, String to);
+
+  /// No description provided for @nightCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 nuit} other{{count} nuits}}'**
+  String nightCount(int count);
+
+  /// No description provided for @optionPerNight.
+  ///
+  /// In fr, this message translates to:
+  /// **'{price} par nuit'**
+  String optionPerNight(String price);
+
+  /// No description provided for @optionPerGuest.
+  ///
+  /// In fr, this message translates to:
+  /// **'{price} par voyageur'**
+  String optionPerGuest(String price);
+
+  /// No description provided for @optionPerGuestPerNight.
+  ///
+  /// In fr, this message translates to:
+  /// **'{price} par voyageur et par nuit'**
+  String optionPerGuestPerNight(String price);
+
+  /// No description provided for @optionPerStay.
+  ///
+  /// In fr, this message translates to:
+  /// **'{price} pour le séjour'**
+  String optionPerStay(String price);
+
+  /// No description provided for @guestName.
+  ///
+  /// In fr, this message translates to:
+  /// **'Client : {name}'**
+  String guestName(String name);
+
+  /// No description provided for @payDeposit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payer l’acompte de {amount}'**
+  String payDeposit(String amount);
+
+  /// No description provided for @hostReplyBefore.
+  ///
+  /// In fr, this message translates to:
+  /// **'L’hôte doit répondre avant le {limit}. Vous ne payez rien pour l’instant.'**
+  String hostReplyBefore(String limit);
+
+  /// No description provided for @replyBefore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Répondez avant le {limit}, sinon la demande expire.'**
+  String replyBefore(String limit);
+
+  /// No description provided for @payBefore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Payez l’acompte avant le {limit} pour confirmer.'**
+  String payBefore(String limit);
+
+  /// No description provided for @guestPaysBefore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le client doit payer l’acompte avant le {limit}.'**
+  String guestPaysBefore(String limit);
+
+  /// No description provided for @confirmedHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre séjour est confirmé. Réglez le solde de {amount} directement à l’hôte.'**
+  String confirmedHelp(String amount);
+
+  /// No description provided for @confirmedHostHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le séjour est confirmé. Le client vous règle le solde de {amount}.'**
+  String confirmedHostHelp(String amount);
+
+  /// No description provided for @confirmEmail.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmer mon adresse'**
+  String get confirmEmail;
+
+  /// No description provided for @loadMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir la suite'**
+  String get loadMore;
 }
 
 class _AppLocalizationsDelegate

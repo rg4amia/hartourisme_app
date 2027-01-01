@@ -1,6 +1,6 @@
 # Architecture
 
-Cible validée en phase 1. Le socle (phase 2), les annonces (phase 3) et la visite 360° (phase 4) sont en place : `core`, `auth`, `listings`, `hosting`, `tour`, et côté API le compte, la lecture des séjours, la recherche, l'espace hôte et les pièces à visiter. Le reste est à venir. Les choix et leurs raisons sont dans [DECISIONS.md](DECISIONS.md).
+Cible validée en phase 1. Le socle (phase 2), les annonces (phase 3), la visite 360° (phase 4) et la réservation en mode test (phase 5) sont en place : `core`, `auth`, `listings`, `hosting`, `tour`, `booking`, et côté API le compte, la réservation, le paiement, la recherche, l'espace hôte et les pièces à visiter. Le reste est à venir. Les choix et leurs raisons sont dans [DECISIONS.md](DECISIONS.md).
 
 ## Vue d'ensemble
 
@@ -27,7 +27,7 @@ lib/
     presentation/  pages, widgets, contrôleurs GetX, binding
 ```
 
-Fonctionnalités : `auth`, `listings` (recherche et fiche), `hosting` (espace hôte), `tour` (visite 360°) ; à venir `booking`, `payment`, `messaging`, `reviews`, `favorites`.
+Fonctionnalités : `auth`, `listings` (recherche et fiche), `hosting` (espace hôte), `tour` (visite 360°), `booking` (réservation et paiement) ; à venir `messaging`, `reviews`, `favorites`.
 
 Règles :
 - `domain` n'importe ni Flutter, ni GetX, ni `data`. Un test en CI le vérifie.
@@ -48,9 +48,9 @@ Règles :
 |---|---|
 | Compte | `POST auth/register`, `auth/login`, `auth/email/verify`, `auth/forgot-password`, `auth/otp` (à venir), `auth/refresh`, `auth/logout` ; `GET·PATCH·DELETE me` |
 | Catalogue | `GET listings`, `listings/{id}`, `listings/{id}/availability`, `listing-options`, `listings/{id}/tour` |
-| Séjour | `POST quotes`, `POST bookings`, `GET bookings`, `bookings/{id}`, `POST bookings/{id}/cancel`, `bookings/{id}/payments`, `GET bookings/{id}/receipt` |
+| Séjour | `POST quotes`, `GET·POST bookings`, `bookings/{id}`, `POST bookings/{id}/cancel`, `bookings/{id}/payments`, `bookings/{id}/payments/refresh`, `GET bookings/{id}/receipt` |
 | Social | `GET·POST conversations`, `conversations/{id}/messages` ; `POST bookings/{id}/review` ; `PUT·DELETE favorites/{property}` ; `POST reports` |
-| Hôte | `POST host/verification` ; `host/listings` (CRUD, `submit`, `photos`, `rooms`) ; à venir : `blocks`, `pricing-rules` ; `POST host/bookings/{id}/accept`, `reject` ; `GET host/stats` |
+| Hôte | `POST host/verification` ; `host/listings` (CRUD, `submit`, `photos`, `rooms`) ; `GET host/bookings`, `POST host/bookings/{id}/accept`, `reject` ; à venir : `blocks`, `pricing-rules`, `GET host/stats` |
 | Appareil | `PUT·DELETE devices/{token}` |
 
 ## Annonce
@@ -76,21 +76,26 @@ Règles :
 | `pending_approval` | `cancelled` ou `expired` | refus, ou 24 h sans réponse |
 | `pending_payment` | `confirmed` | paiement vérifié par le serveur |
 | `pending_payment` | `expired` | délai de paiement dépassé |
-| `confirmed` | `in_progress`, puis `completed` | dates du séjour |
-| `confirmed` | `cancelled` | annulation, selon la politique figée à la réservation |
-| `cancelled` | `refunded` | remboursement confirmé par Paystack |
+| `expired` | `confirmed` | paiement tardif, si les dates sont libres |
+| `pending_approval`, `pending_payment` | `cancelled` | retrait par le client, avant paiement |
+| `confirmed` | `completed` | fin du séjour (à venir, phase 6) |
+| `confirmed` | `cancelled` | par l'administrateur ; annulation par le client à définir (phase 6) |
 
-**Dates.** Contrainte d'exclusion PostgreSQL sur le bien et `[arrivée, départ)`. Elle couvre déjà les états `pending` et `confirmed` ; en phase 5 elle couvrira `pending_approval`, `pending_payment`, `confirmed` et `in_progress`.
+**Dates.** Contrainte d'exclusion PostgreSQL sur le bien et `[arrivée, départ)`, pour les états `pending`, `pending_approval`, `pending_payment` et `confirmed`. `expires_at` borne la retenue : 15 minutes en instantané, 24 h pour la réponse de l'hôte, 12 h pour payer ensuite, jamais au-delà du jour d'arrivée. Une retenue dépassée ne compte plus, même avant le passage de `bookings:expire`.
 
-**Tentatives de paiement.** `booking_checkouts` (phase 0) retient aujourd'hui les dates 15 minutes avant que la réservation existe. En phase 5, la réservation est créée d'abord et porte la retenue ; `booking_checkouts` ne garde que les tentatives, une réservation pouvant en avoir plusieurs.
+**Prix.** `BookingQuoteService` calcule le prix pour le site et l'API. L'application envoie le total accepté ; le serveur refuse s'il a changé.
 
-**Paiement tardif.** Réservation si les dates sont libres, sinon statut « à rembourser ».
+**Paiement.** Le serveur ouvre la transaction Paystack et garde la tentative dans `booking_checkouts`. Une réservation n'est confirmée qu'après lecture de la transaction chez Paystack, avec contrôle du montant, que l'alerte vienne du webhook, de l'application ou du rapprochement quotidien. Le retour dans l'application ne vaut jamais preuve.
 
-**Anti-abus.** Nombre limité de demandes simultanées par client, car une demande retient des dates.
+**Paiement tardif ou en double.** La réservation est confirmée si les dates sont libres. Sinon la tentative est « à rembourser », affichée au client et listée par `bookings:audit`. Le remboursement se fait encore à la main chez Paystack.
+
+**Site web.** Il garde son parcours : sur approbation, il fait encore payer avant l'accord de l'hôte (état `pending`).
+
+**Anti-abus.** 3 demandes non payées au plus par client, car une demande retient des dates.
 
 ## Argent
 
-Montants entiers en XOF. L'acompte encaissé est égal à la commission (15 % aujourd'hui) ; le client règle le solde à l'hôte. L'hôte n'est crédité que si la plateforme a encaissé plus que sa commission. Chaque mouvement ira dans `ledger_entries`, en ajout seul (phase 5).
+Montants entiers en XOF. L'acompte encaissé est égal à la commission (15 % aujourd'hui) ; le client règle le solde à l'hôte. L'hôte n'est crédité que si la plateforme a encaissé plus que sa commission. Les mouvements vont dans `ledger_entries` : paiement reçu, commission, remboursement. Ce journal est en ajout seul ; PostgreSQL refuse toute modification.
 
 La **caution** est réglée et rendue de la main à la main entre le client et l'hôte : la plateforme l'affiche, mais ne l'encaisse pas.
 

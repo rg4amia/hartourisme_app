@@ -3,7 +3,7 @@
 Application Android et iOS de location de résidences meublées en Côte d'Ivoire, avec visite 360°.
 L'API est fournie par le projet Laravel `../hartourism`.
 
-**État :** phase 4 (visite 360°) : lecteur, mini-plan, gyroscope, prise de vue et envoi par l'hôte, en plus de la recherche et des annonces. Lecteur mesuré sur un itel S686LN ; parcours complet, gyroscope et vraie photo 360° à essayer sur téléphone. La réservation arrive en phase 5.
+**État :** phase 5 (réservation et paiement en mode test) : prix, demande, accord de l'hôte, acompte par Paystack, reçu. Reste à essayer sur téléphone : un paiement de test complet, puis la visite 360° de la phase 4 (gyroscope, vraie photo, réseau lent).
 
 - [Cadrage](docs/CADRAGE.md) : existant, modèle de données, phases et critères d'acceptation
 - [Architecture](ARCHITECTURE.md)
@@ -41,6 +41,8 @@ flutter drive --profile --driver=test_driver/integration_test.dart \
 ```
 
 Le test affiche le temps de calcul des trames et l'écart entre deux trames affichées. Il échoue si plus de 5 % des écarts dépassent 33 ms (30 images par seconde).
+
+Paiement : les clés Paystack de test (`sk_test_`, `pk_test_`) se mettent dans le `.env` du serveur, jamais dans l'application. En local, Paystack ne peut pas joindre le webhook : l'application demande au serveur de vérifier. En production, le planificateur Laravel doit tourner (`bookings:expire` chaque minute, `payments:reconcile` chaque jour).
 
 `MAP_TILE_URL` remplace le fond de carte. Par défaut : OpenStreetMap, sans garantie de service ; prévoir un fournisseur avant la mise en production.
 

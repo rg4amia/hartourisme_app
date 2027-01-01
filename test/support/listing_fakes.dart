@@ -1,9 +1,11 @@
 import 'package:hartourisme_app/app.dart';
 import 'package:hartourisme_app/core/error/result.dart';
+import 'package:hartourisme_app/core/media/link_opener.dart';
 import 'package:hartourisme_app/core/media/motion_source.dart';
 import 'package:hartourisme_app/core/media/photo_picker.dart';
 import 'package:hartourisme_app/core/widgets/app_map.dart';
 import 'package:hartourisme_app/features/auth/domain/auth_repository.dart';
+import 'package:hartourisme_app/features/booking/domain/booking_repository.dart';
 import 'package:hartourisme_app/features/hosting/domain/host_listing.dart';
 import 'package:hartourisme_app/features/hosting/domain/hosting_repository.dart';
 import 'package:hartourisme_app/features/listings/domain/listing.dart';
@@ -168,6 +170,22 @@ class FakeMotion implements MotionSource {
   Stream<({double yaw, double pitch})> turns() => const Stream.empty();
 }
 
+class MockBookings extends Mock implements BookingRepository {}
+
+class FakeLinks implements LinkOpener {
+  final opened = <Uri>[];
+  bool works = true;
+
+  @override
+  Future<bool> openPayment(Uri page) async {
+    opened.add(page);
+    return works;
+  }
+
+  @override
+  Future<bool> openDocument(Uri file) => openPayment(file);
+}
+
 class MockHosting extends Mock implements HostingRepository {}
 
 class FakePicker implements PhotoPicker {
@@ -230,13 +248,17 @@ HarTourismeApp testApp({
   PhotoPicker? picker,
   FakeTours? tours,
   MotionSource? motion,
+  BookingRepository? bookings,
+  LinkOpener? links,
 }) => HarTourismeApp(
   authRepository: auth,
   listingRepository: listings ?? FakeListings(),
   hostingRepository: hosting ?? MockHosting(),
   tourRepository: tours ?? FakeTours(),
   hostTourRepository: tours ?? FakeTours(),
+  bookingRepository: bookings ?? MockBookings(),
   photoPicker: picker ?? FakePicker(),
+  linkOpener: links ?? FakeLinks(),
   motionSource: motion ?? FakeMotion(),
   mapTiles: const MapTiles('https://tuiles.invalid/{z}/{x}/{y}.png'),
 );

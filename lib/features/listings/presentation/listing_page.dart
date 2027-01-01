@@ -11,15 +11,44 @@ import '../../../core/widgets/load_state.dart';
 import '../../../core/widgets/money.dart';
 import '../../../core/widgets/network_photo.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../auth/presentation/session_controller.dart';
 import '../domain/listing.dart';
 import 'listing_search_controller.dart';
 
 class ListingDetailPage extends GetView<ListingController> {
   const ListingDetailPage({super.key});
 
+  Future<void> _reserve() async {
+    final user = Get.find<SessionController>().user;
+    if (user.value == null) await Get.toNamed<void>(Routes.login);
+    if (user.value case final account? when !account.emailVerified) {
+      await Get.toNamed<void>(Routes.verifyEmail);
+    }
+    if (user.value?.emailVerified ?? false) {
+      await Get.toNamed<void>(Routes.reserve, arguments: controller.id);
+      await controller.loadAvailability();
+    }
+  }
+
   @override
   Widget build(BuildContext context) => Scaffold(
     appBar: AppBar(),
+    bottomNavigationBar: Obx(
+      () => controller.listing.value is Loaded<Listing>
+          ? SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: Space.lg,
+                  vertical: Space.sm,
+                ),
+                child: FilledButton(
+                  onPressed: _reserve,
+                  child: Text(AppLocalizations.of(context).reserve),
+                ),
+              ),
+            )
+          : const SizedBox.shrink(),
+    ),
     body: SafeArea(
       child: Obx(
         () => switch (controller.listing.value) {
@@ -261,7 +290,7 @@ class _GalleryState extends State<_Gallery> {
   }
 }
 
-/// Jours libres, en lecture seule : la réservation viendra avec le paiement.
+/// Jours libres, en lecture seule. Les dates se choisissent en réservant.
 class _Calendar extends StatelessWidget {
   const _Calendar(this.controller);
 

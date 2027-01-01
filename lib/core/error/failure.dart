@@ -42,6 +42,11 @@ final class StorageFailure extends Failure {
   const StorageFailure();
 }
 
+/// Le prestataire de paiement ne répond pas.
+final class PaymentUnavailableFailure extends Failure {
+  const PaymentUnavailableFailure();
+}
+
 /// Erreur du serveur ou réponse inattendue.
 final class ServerFailure extends Failure {
   const ServerFailure();

@@ -7,6 +7,7 @@ import 'package:path_provider/path_provider.dart';
 
 import 'app.dart';
 import 'core/config/app_config.dart';
+import 'core/media/link_opener.dart';
 import 'core/media/motion_source.dart';
 import 'core/media/photo_picker.dart';
 import 'core/network/api_client.dart';
@@ -15,6 +16,7 @@ import 'core/network/token_store.dart';
 import 'core/storage/secure_store.dart';
 import 'core/widgets/app_map.dart';
 import 'features/auth/data/api_auth_repository.dart';
+import 'features/booking/data/api_booking_repository.dart';
 import 'features/hosting/data/api_hosting_repository.dart';
 import 'features/listings/data/api_listing_repository.dart';
 import 'features/tour/data/api_tour_repository.dart';
@@ -51,7 +53,9 @@ void main() {
       hostingRepository: ApiHostingRepository(api),
       tourRepository: tours,
       hostTourRepository: tours,
+      bookingRepository: ApiBookingRepository(api),
       photoPicker: const DevicePhotoPicker(),
+      linkOpener: const DeviceLinkOpener(),
       motionSource: const DeviceMotionSource(),
       mapTiles: MapTiles(config.mapTileUrl),
     ),

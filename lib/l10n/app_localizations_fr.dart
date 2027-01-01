@@ -767,4 +767,268 @@ class AppLocalizationsFr extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get tabTrips => 'Séjours';
+
+  @override
+  String get reserve => 'Réserver';
+
+  @override
+  String get booking => 'Réservation';
+
+  @override
+  String get chooseDates => 'Choisir les dates';
+
+  @override
+  String get datesNotFree =>
+      'Ces dates ne sont pas toutes libres. Choisissez une autre période.';
+
+  @override
+  String get fewerGuests => 'Un voyageur de moins';
+
+  @override
+  String get moreGuests => 'Un voyageur de plus';
+
+  @override
+  String get priceAfterDates =>
+      'Choisissez vos dates pour voir le prix complet.';
+
+  @override
+  String get cleaningFee => 'Frais de ménage';
+
+  @override
+  String get optionsTotal => 'Services';
+
+  @override
+  String get totalPrice => 'Total du séjour';
+
+  @override
+  String get depositNow => 'Acompte, à payer dans l’application';
+
+  @override
+  String get balanceToHost => 'Solde, à régler à l’hôte';
+
+  @override
+  String get securityDeposit => 'Caution, à régler à l’hôte';
+
+  @override
+  String get securityDepositHelp =>
+      'La caution n’est pas comprise dans le total. L’hôte vous la rend après le séjour.';
+
+  @override
+  String get messageToHost => 'Message pour l’hôte';
+
+  @override
+  String get instantHelp =>
+      'Les dates sont gardées 15 minutes, le temps de payer l’acompte.';
+
+  @override
+  String get approvalHelp =>
+      'L’hôte a 24 heures pour répondre. Vous ne payez qu’après son accord.';
+
+  @override
+  String get continueToPayment => 'Continuer vers le paiement';
+
+  @override
+  String get sendRequest => 'Envoyer la demande';
+
+  @override
+  String get optionIncluded => 'Compris';
+
+  @override
+  String get bookingPendingApproval => 'En attente de l’hôte';
+
+  @override
+  String get bookingPendingPayment => 'Acompte à payer';
+
+  @override
+  String get bookingPaidAwaitingHost => 'Payée, en attente de l’hôte';
+
+  @override
+  String get bookingConfirmed => 'Confirmée';
+
+  @override
+  String get bookingCompleted => 'Terminée';
+
+  @override
+  String get bookingCancelled => 'Annulée';
+
+  @override
+  String get bookingExpired => 'Expirée';
+
+  @override
+  String get checkingPayment =>
+      'Vérification du paiement… Si vous payez par mobile money, validez la demande sur votre téléphone.';
+
+  @override
+  String get checkPayment => 'J’ai payé, vérifier';
+
+  @override
+  String get linkFailed =>
+      'Impossible d’ouvrir la page. Vérifiez qu’un navigateur est installé, puis réessayez.';
+
+  @override
+  String get acceptRequest => 'Accepter';
+
+  @override
+  String get rejectRequest => 'Refuser';
+
+  @override
+  String get rejectTitle => 'Refuser cette demande ?';
+
+  @override
+  String get rejectReason => 'Motif (facultatif)';
+
+  @override
+  String get openReceipt => 'Ouvrir le reçu';
+
+  @override
+  String get withdrawRequest => 'Retirer ma demande';
+
+  @override
+  String get withdrawTitle => 'Retirer cette demande ?';
+
+  @override
+  String get withdrawBody =>
+      'Les dates seront libérées. Si vous avez déjà payé, la réservation sera confirmée à la place.';
+
+  @override
+  String get keepBooking => 'Revenir';
+
+  @override
+  String get refundPending =>
+      'Votre paiement est arrivé trop tard : les dates ne sont plus libres. Notre équipe doit vous rembourser.';
+
+  @override
+  String get expiredHelp =>
+      'Le délai est dépassé et les dates ont été libérées. Vous pouvez refaire une demande.';
+
+  @override
+  String get tripsGuestTitle => 'Vos séjours';
+
+  @override
+  String get tripsGuestBody =>
+      'Connectez-vous pour réserver et retrouver vos séjours.';
+
+  @override
+  String get noTripsTitle => 'Aucun séjour';
+
+  @override
+  String get noTripsBody =>
+      'Vos demandes et vos réservations apparaîtront ici.';
+
+  @override
+  String get receivedBookings => 'Réservations reçues';
+
+  @override
+  String get noReceivedTitle => 'Aucune réservation';
+
+  @override
+  String get noReceivedBody => 'Les demandes de vos clients apparaîtront ici.';
+
+  @override
+  String get refresh => 'Actualiser';
+
+  @override
+  String get errorOwnListing =>
+      'Vous ne pouvez pas réserver votre propre logement.';
+
+  @override
+  String get errorTooManyPending =>
+      'Vous avez déjà 3 demandes en cours. Payez-en ou retirez-en une d’abord.';
+
+  @override
+  String get errorPriceChanged =>
+      'Le prix vient de changer. Vérifiez le nouveau total avant de continuer.';
+
+  @override
+  String get errorBookingChanged =>
+      'Cette réservation a changé d’état. Voici son état actuel.';
+
+  @override
+  String get errorPayment =>
+      'Le service de paiement ne répond pas. Réessayez dans un instant.';
+
+  @override
+  String stayDates(String from, String to) {
+    return 'Du $from au $to';
+  }
+
+  @override
+  String nightCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count nuits',
+      one: '1 nuit',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String optionPerNight(String price) {
+    return '$price par nuit';
+  }
+
+  @override
+  String optionPerGuest(String price) {
+    return '$price par voyageur';
+  }
+
+  @override
+  String optionPerGuestPerNight(String price) {
+    return '$price par voyageur et par nuit';
+  }
+
+  @override
+  String optionPerStay(String price) {
+    return '$price pour le séjour';
+  }
+
+  @override
+  String guestName(String name) {
+    return 'Client : $name';
+  }
+
+  @override
+  String payDeposit(String amount) {
+    return 'Payer l’acompte de $amount';
+  }
+
+  @override
+  String hostReplyBefore(String limit) {
+    return 'L’hôte doit répondre avant le $limit. Vous ne payez rien pour l’instant.';
+  }
+
+  @override
+  String replyBefore(String limit) {
+    return 'Répondez avant le $limit, sinon la demande expire.';
+  }
+
+  @override
+  String payBefore(String limit) {
+    return 'Payez l’acompte avant le $limit pour confirmer.';
+  }
+
+  @override
+  String guestPaysBefore(String limit) {
+    return 'Le client doit payer l’acompte avant le $limit.';
+  }
+
+  @override
+  String confirmedHelp(String amount) {
+    return 'Votre séjour est confirmé. Réglez le solde de $amount directement à l’hôte.';
+  }
+
+  @override
+  String confirmedHostHelp(String amount) {
+    return 'Le séjour est confirmé. Le client vous règle le solde de $amount.';
+  }
+
+  @override
+  String get confirmEmail => 'Confirmer mon adresse';
+
+  @override
+  String get loadMore => 'Voir la suite';
 }

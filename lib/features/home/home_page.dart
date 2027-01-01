@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 
+import 'package:get/get.dart';
+
 import '../../l10n/app_localizations.dart';
 import '../auth/presentation/profile_tab.dart';
+import '../booking/presentation/booking_controllers.dart';
+import '../booking/presentation/booking_lists.dart';
 import '../listings/presentation/explore_tab.dart';
 
 class HomePage extends StatefulWidget {
@@ -21,16 +25,23 @@ class _HomePageState extends State<HomePage> {
       body: SafeArea(
         child: IndexedStack(
           index: _tab,
-          children: [const ExploreTab(), const ProfileTab()],
+          children: [const ExploreTab(), const TripsTab(), const ProfileTab()],
         ),
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tab,
-        onDestinationSelected: (index) => setState(() => _tab = index),
+        onDestinationSelected: (index) {
+          setState(() => _tab = index);
+          if (index == 1) Get.find<TripsController>().show();
+        },
         destinations: [
           NavigationDestination(
             icon: const Icon(Icons.search),
             label: l10n.tabExplore,
+          ),
+          NavigationDestination(
+            icon: const Icon(Icons.luggage_outlined),
+            label: l10n.tabTrips,
           ),
           NavigationDestination(
             icon: const Icon(Icons.person_outline),

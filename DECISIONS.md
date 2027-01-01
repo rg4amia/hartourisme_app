@@ -16,6 +16,8 @@ Une ligne par décision. On n'efface pas une décision remplacée : on change so
 | P8 | 01/01/2027 | Modifier le contenu d'une annonce approuvée la renvoie en validation, et la masque pendant ce temps | Éviter qu'une annonce change après contrôle | Plus de travail de modération | Retenue en phase 3, à confirmer |
 | P9 | 01/01/2027 | 3 photos au minimum, 20 au maximum | Annonce utile sans envoi trop lourd | Seuil arbitraire | Retenue en phase 3, à confirmer |
 | P10 | 01/01/2027 | Visite facultative, 12 pièces au maximum, contrôlée avec l'annonce | Poids borné, une seule validation | Ajouter une pièce masque l'annonce jusqu'à validation | Retenue en phase 4, à confirmer |
+| P11 | 01/01/2027 | 3 demandes non payées au plus par client | Éviter qu'un compte bloque des dates | Seuil arbitraire | Retenue en phase 5, à confirmer |
+| P12 | 01/01/2027 | Dans l'application, le client annule seul avant paiement ; après, il passe par l'équipe | Les règles de remboursement ne sont pas définies | Travail manuel | Provisoire, à trancher avant la phase 6 |
 
 ## Technique
 
@@ -39,6 +41,9 @@ Une ligne par décision. On n'efface pas une décision remplacée : on change so
 | T16 | 01/01/2027 | Lecteur 360° interne : un shader et une caméra en Dart, sans paquet | `panorama_viewer` 3.0.0 et `flutter_scene` demandent un Flutter plus récent que 3.44 | Codée ; mesurée le 01/01/2027 sur un itel S686LN (Android 15, 8 Go) avec une image de 4096 px : écart médian 16,7 ms, 95e centile 33,3 ms |
 | T17 | 01/01/2027 | Trois tailles d'image par pièce, la plus lourde réservée aux bons réseaux et téléphones | Affichage rapide et poids maîtrisé | Codée, non déployée |
 | T18 | 01/01/2027 | Pas de table `virtual_tours` : les pièces sont rattachées à l'annonce | Une visite par annonce, validée avec elle | Codée, non déployée |
+| T19 | 01/01/2027 | La réservation est créée avant le paiement et porte la retenue des dates | Un seul endroit retient les dates ; plusieurs tentatives de paiement possibles | Codée, non déployée |
+| T20 | 01/01/2027 | Chaque paiement de réservation est relu chez Paystack avant confirmation, même après un webhook signé | Exigence du cahier des charges | Codée, non déployée |
+| T21 | 01/01/2027 | Page de paiement dans le navigateur (`url_launcher` 6.3), pas dans une WebView | L'application ne voit pas ce que le client saisit | Codée |
 
 ## Points ouverts
 
@@ -53,3 +58,6 @@ Une ligne par décision. On n'efface pas une décision remplacée : on change so
 | Visite 360° sur un téléphone de 2 à 3 Go de mémoire | Avant la publication |
 | Détection des téléphones lents : elle mesure le temps de calcul, pas l'écart entre trames, et peut manquer une puce graphique lente | Avant la publication |
 | Photographe professionnel : contact, prix, villes, déroulement | Avant d'afficher l'offre dans l'application |
+| Règles d'annulation après paiement : qui est remboursé, de combien, selon la politique | Avant la phase 6 |
+| Site web : faire payer après l'accord de l'hôte, comme dans l'application | À décider |
+| Paiement réel : clés de production, après l'avis juridique | Avant l'ouverture |

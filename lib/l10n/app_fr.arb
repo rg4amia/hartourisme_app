@@ -367,5 +367,177 @@
         "type": "int"
       }
     }
-  }
+  },
+  "tabTrips": "Séjours",
+  "reserve": "Réserver",
+  "booking": "Réservation",
+  "chooseDates": "Choisir les dates",
+  "datesNotFree": "Ces dates ne sont pas toutes libres. Choisissez une autre période.",
+  "fewerGuests": "Un voyageur de moins",
+  "moreGuests": "Un voyageur de plus",
+  "priceAfterDates": "Choisissez vos dates pour voir le prix complet.",
+  "cleaningFee": "Frais de ménage",
+  "optionsTotal": "Services",
+  "totalPrice": "Total du séjour",
+  "depositNow": "Acompte, à payer dans l’application",
+  "balanceToHost": "Solde, à régler à l’hôte",
+  "securityDeposit": "Caution, à régler à l’hôte",
+  "securityDepositHelp": "La caution n’est pas comprise dans le total. L’hôte vous la rend après le séjour.",
+  "messageToHost": "Message pour l’hôte",
+  "instantHelp": "Les dates sont gardées 15 minutes, le temps de payer l’acompte.",
+  "approvalHelp": "L’hôte a 24 heures pour répondre. Vous ne payez qu’après son accord.",
+  "continueToPayment": "Continuer vers le paiement",
+  "sendRequest": "Envoyer la demande",
+  "optionIncluded": "Compris",
+  "bookingPendingApproval": "En attente de l’hôte",
+  "bookingPendingPayment": "Acompte à payer",
+  "bookingPaidAwaitingHost": "Payée, en attente de l’hôte",
+  "bookingConfirmed": "Confirmée",
+  "bookingCompleted": "Terminée",
+  "bookingCancelled": "Annulée",
+  "bookingExpired": "Expirée",
+  "checkingPayment": "Vérification du paiement… Si vous payez par mobile money, validez la demande sur votre téléphone.",
+  "checkPayment": "J’ai payé, vérifier",
+  "linkFailed": "Impossible d’ouvrir la page. Vérifiez qu’un navigateur est installé, puis réessayez.",
+  "acceptRequest": "Accepter",
+  "rejectRequest": "Refuser",
+  "rejectTitle": "Refuser cette demande ?",
+  "rejectReason": "Motif (facultatif)",
+  "openReceipt": "Ouvrir le reçu",
+  "withdrawRequest": "Retirer ma demande",
+  "withdrawTitle": "Retirer cette demande ?",
+  "withdrawBody": "Les dates seront libérées. Si vous avez déjà payé, la réservation sera confirmée à la place.",
+  "keepBooking": "Revenir",
+  "refundPending": "Votre paiement est arrivé trop tard : les dates ne sont plus libres. Notre équipe doit vous rembourser.",
+  "expiredHelp": "Le délai est dépassé et les dates ont été libérées. Vous pouvez refaire une demande.",
+  "tripsGuestTitle": "Vos séjours",
+  "tripsGuestBody": "Connectez-vous pour réserver et retrouver vos séjours.",
+  "noTripsTitle": "Aucun séjour",
+  "noTripsBody": "Vos demandes et vos réservations apparaîtront ici.",
+  "receivedBookings": "Réservations reçues",
+  "noReceivedTitle": "Aucune réservation",
+  "noReceivedBody": "Les demandes de vos clients apparaîtront ici.",
+  "refresh": "Actualiser",
+  "errorOwnListing": "Vous ne pouvez pas réserver votre propre logement.",
+  "errorTooManyPending": "Vous avez déjà 3 demandes en cours. Payez-en ou retirez-en une d’abord.",
+  "errorPriceChanged": "Le prix vient de changer. Vérifiez le nouveau total avant de continuer.",
+  "errorBookingChanged": "Cette réservation a changé d’état. Voici son état actuel.",
+  "errorPayment": "Le service de paiement ne répond pas. Réessayez dans un instant.",
+  "stayDates": "Du {from} au {to}",
+  "@stayDates": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "nightCount": "{count, plural, =1{1 nuit} other{{count} nuits}}",
+  "@nightCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "optionPerNight": "{price} par nuit",
+  "@optionPerNight": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "optionPerGuest": "{price} par voyageur",
+  "@optionPerGuest": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "optionPerGuestPerNight": "{price} par voyageur et par nuit",
+  "@optionPerGuestPerNight": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "optionPerStay": "{price} pour le séjour",
+  "@optionPerStay": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "guestName": "Client : {name}",
+  "@guestName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "payDeposit": "Payer l’acompte de {amount}",
+  "@payDeposit": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "hostReplyBefore": "L’hôte doit répondre avant le {limit}. Vous ne payez rien pour l’instant.",
+  "@hostReplyBefore": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "replyBefore": "Répondez avant le {limit}, sinon la demande expire.",
+  "@replyBefore": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "payBefore": "Payez l’acompte avant le {limit} pour confirmer.",
+  "@payBefore": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "guestPaysBefore": "Le client doit payer l’acompte avant le {limit}.",
+  "@guestPaysBefore": {
+    "placeholders": {
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmedHelp": "Votre séjour est confirmé. Réglez le solde de {amount} directement à l’hôte.",
+  "@confirmedHelp": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmedHostHelp": "Le séjour est confirmé. Le client vous règle le solde de {amount}.",
+  "@confirmedHostHelp": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "confirmEmail": "Confirmer mon adresse",
+  "loadMore": "Voir la suite"
 }
