@@ -1,6 +1,6 @@
 # Architecture
 
-Cible validée en phase 1. Le code mobile n'est pas commencé. Les choix et leurs raisons sont dans [DECISIONS.md](DECISIONS.md).
+Cible validée en phase 1. Le socle (phase 2) est en place : `core`, `auth`, et côté API le compte, le profil et la lecture des séjours. Le reste est à venir. Les choix et leurs raisons sont dans [DECISIONS.md](DECISIONS.md).
 
 ## Vue d'ensemble
 
@@ -40,13 +40,13 @@ Règles :
 
 - `routes/api.php`, contrôleurs `Api/V1`, Form Requests, API Resources, une Policy par ressource.
 - Les contrôleurs web et API appellent les mêmes services.
-- Jeton d'accès court et jeton de rafraîchissement à usage unique, à coder : Sanctum ne le fournit pas.
+- Jeton d'accès court (Sanctum) et jeton de rafraîchissement à usage unique (`ApiTokenService`).
 - `Idempotency-Key` obligatoire pour créer une réservation ou un paiement.
 - Limitation de débit sur l'OTP et la connexion. Contrat OpenAPI vérifié en CI.
 
 | Domaine | Routes principales (`/api/v1`) |
 |---|---|
-| Compte | `POST auth/otp`, `auth/otp/verify`, `auth/login`, `auth/refresh`, `auth/logout` ; `GET·PATCH·DELETE me` |
+| Compte | `POST auth/register`, `auth/login`, `auth/email/verify`, `auth/forgot-password`, `auth/otp` (à venir), `auth/refresh`, `auth/logout` ; `GET·PATCH·DELETE me` |
 | Catalogue | `GET properties`, `properties/{id}`, `properties/{id}/availability`, `properties/{id}/tour`, `amenities`, `areas` |
 | Séjour | `POST quotes`, `POST bookings`, `GET bookings`, `bookings/{id}`, `POST bookings/{id}/cancel`, `bookings/{id}/payments`, `GET bookings/{id}/receipt` |
 | Social | `GET·POST conversations`, `conversations/{id}/messages` ; `POST bookings/{id}/review` ; `PUT·DELETE favorites/{property}` ; `POST reports` |
@@ -104,6 +104,6 @@ users ─┬─ owner_verifications
 ## Sécurité
 
 - Chaque ressource est autorisée côté serveur ; un test vérifie l'accès croisé.
-- Pièces d'identité : disque privé et consultations journalisées (fait en phase 0) ; chiffrement en phase 2.
+- Pièces d'identité : disque privé et consultations journalisées (fait en phase 0) ; chiffrement en phase 3, avec la vérification des hôtes.
 - Coordonnées GPS retirées des photos ; adresse exacte absente des réponses avant confirmation.
 - Référentiel : OWASP MASVS, revue complète en phase 7.

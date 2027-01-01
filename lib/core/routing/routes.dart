@@ -1,0 +1,11 @@
+abstract final class Routes {
+  static const home = '/';
+  static const login = '/connexion';
+  static const register = '/inscription';
+  static const forgotPassword = '/mot-de-passe-oublie';
+  static const verifyEmail = '/verification-email';
+  static const listing = '/logement';
+  static const hostListings = '/mes-annonces';
+  static const hostListing = '/mes-annonces/annonce';
+  static const hostVerification = '/verification-hote';
+}

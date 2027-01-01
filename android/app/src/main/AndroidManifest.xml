@@ -1,6 +1,9 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Pas de sauvegarde : elle copierait la session hors de l'appareil. -->
     <application
-        android:label="hartourisme_app"
+        android:label="HAR Tourisme"
+        android:allowBackup="false"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

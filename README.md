@@ -3,7 +3,7 @@
 Application Android et iOS de location de résidences meublées en Côte d'Ivoire, avec visite 360°.
 L'API est fournie par le projet Laravel `../hartourism`.
 
-**État :** cadrage (phase 1) rédigé. Le code mobile commence en phase 2 ; `lib/` contient encore le modèle Flutter par défaut.
+**État :** phase 2 (socle) : compte par e-mail, session, profil, thèmes clair et sombre. La recherche arrive en phase 3.
 
 - [Cadrage](docs/CADRAGE.md) : existant, modèle de données, phases et critères d'acceptation
 - [Architecture](ARCHITECTURE.md)
@@ -12,11 +12,25 @@ L'API est fournie par le projet Laravel `../hartourism`.
 
 ## Développement
 
-Flutter 3.44 (canal stable).
+Flutter 3.44 (canal stable). Un fichier de `config/` fixe l'environnement ; il ne contient aucun secret.
 
 ```bash
+# API, depuis ../hartourism
+php artisan serve
+
+# Application, sur l'émulateur Android
 flutter pub get
+flutter run --dart-define-from-file=config/dev.json
+```
+
+`10.0.2.2` désigne le Mac vu depuis l'émulateur Android. Sur simulateur iOS, ajoutez `--dart-define=API_BASE_URL=http://127.0.0.1:8000/api/v1`.
+
+```bash
 flutter analyze
 flutter test
-flutter run
+# Parcours complet, API et émulateur démarrés
+flutter test integration_test --dart-define-from-file=config/dev.json
 ```
+
+L'adresse de préproduction dans `config/staging.json` est provisoire : ce serveur n'existe pas encore.
+Le contrat de l'API est dans `../hartourism/docs/openapi.yaml`.

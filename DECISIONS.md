@@ -11,8 +11,8 @@ Une ligne par décision. On n'efface pas une décision remplacée : on change so
 | P3 | 31/12/2026 | Commission seule, taux unique, sans abonnement | Offre plus simple pour les hôtes | Abonnements en cours à éteindre proprement | Validée |
 | P4 | 31/12/2026 | Le site web reste en service, sur la même base | Continuité ; back-office existant | Toute évolution doit servir les deux | Validée |
 | P5 | 31/12/2026 | Sur approbation : paiement après l'accord de l'hôte, 24 h pour répondre | Aucun remboursement en cas de refus | Dates retenues sans paiement | Validée |
-| P6 | 31/12/2026 | Après l'accord, 12 h pour payer ; les 15 minutes ne s'appliquent qu'à la réservation instantanée | Le client n'est pas forcément sur son téléphone quand l'hôte accepte | Dates retenues plus longtemps | **À valider** |
-| P7 | 31/12/2026 | Caution réglée directement entre client et hôte | Cohérent avec P1 | Pas d'arbitrage financier par la plateforme | **À valider** |
+| P6 | 31/12/2026 | Après l'accord, 12 h pour payer ; les 15 minutes ne s'appliquent qu'à la réservation instantanée | Le client n'est pas forcément sur son téléphone quand l'hôte accepte | Dates retenues plus longtemps | Retenue au lancement de la phase 2 |
+| P7 | 31/12/2026 | Caution réglée directement entre client et hôte | Cohérent avec P1 | Pas d'arbitrage financier par la plateforme | Retenue au lancement de la phase 2 |
 
 ## Technique
 
@@ -25,12 +25,17 @@ Une ligne par décision. On n'efface pas une décision remplacée : on change so
 | T5 | 31/12/2026 | GetX, limité à `presentation` et aux bindings | Demandé ; la version stable date d'environ un an, on limite donc la dépendance | Validée |
 | T6 | 31/12/2026 | `Result` en `sealed class`, sans paquet | Le langage suffit | Validée |
 | T7 | 31/12/2026 | Laravel 13 dans une livraison séparée, avant le 24/02/2027 | Ne pas mêler correctifs urgents et montée de version | Proposée |
+| T8 | 31/12/2026 | Jeton d'accès de 30 min, rafraîchissement de 60 jours à usage unique ; le rejouer après 30 s ferme la session | Limite l'effet d'un vol, sans déconnecter sur un réseau instable | Codée, non déployée |
+| T9 | 31/12/2026 | Confirmation de l'e-mail par code à 6 chiffres dans l'application | Pas de lien à ouvrir hors de l'application | Codée, non déployée |
+| T10 | 31/12/2026 | Laravel 12.78 et dépendances mises à jour sans attendre Laravel 13 | Une faille critique et des failles élevées corrigées | Codée, non déployée |
+| T11 | 31/12/2026 | OTP par SMS : Orange SMS API, avec repli e-mail | Environ 7 F le SMS, contre près de 0,49 $ chez Twilio | **Proposée** : livraison MTN et Moov à tester |
 
 ## Points ouverts
 
 | Sujet | Échéance |
 |---|---|
-| Fournisseur SMS pour l'OTP : comparatif et budget | Début de phase 2 |
+| OTP par SMS : compte Orange, nom d'expéditeur, essai réel sur Orange, MTN et Moov | Avant d'ouvrir la connexion par téléphone |
+| Identifiant de l'application (`ci.hartourisme.com.hartourisme_app`) : définitif après publication | Avant la phase 7 |
 | Avis juridique : BCEAO (encaissement d'un acompte) et ARTCI (loi 2013-450) | Avant la phase 5 |
 | Logo vectoriel sans halo, pour l'icône de l'application | Phase 2 |
 | Fin des abonnements en cours | Avant leur retrait |

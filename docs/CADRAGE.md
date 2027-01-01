@@ -1,6 +1,6 @@
 # Cadrage (phase 1) : HARTourism mobile et API
 
-31 décembre 2026. Statut : **validé le 31 décembre 2026**. Phase 0 codée et testée en local, non déployée ; Laravel 13 reste à faire.
+31 décembre 2026. Statut : **validé le 31 décembre 2026**. Phases 0 et 2 codées et testées en local, non déployées ; Laravel 13 reste à faire.
 
 Base API : l'application Laravel existante `../hartourism`. Application mobile : ce dépôt (squelette Flutter vierge).
 

@@ -1,0 +1,70 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+
+import '../../../core/routing/routes.dart';
+import '../../../core/theme/app_theme.dart';
+import '../../../core/widgets/state_message.dart';
+import '../../../l10n/app_localizations.dart';
+import 'session_controller.dart';
+
+class ProfileTab extends StatelessWidget {
+  const ProfileTab({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final theme = Theme.of(context);
+    final session = Get.find<SessionController>();
+    return Obx(() {
+      final user = session.user.value;
+      if (user == null) {
+        return StateMessage(
+          icon: Icons.person_outline,
+          title: l10n.profileGuestTitle,
+          body: l10n.profileGuestBody,
+          actions: [
+            FilledButton(
+              onPressed: () => Get.toNamed(Routes.login),
+              child: Text(l10n.login),
+            ),
+            OutlinedButton(
+              onPressed: () => Get.toNamed(Routes.register),
+              child: Text(l10n.register),
+            ),
+          ],
+        );
+      }
+      return ListView(
+        padding: const EdgeInsets.all(Space.lg),
+        children: [
+          Text(user.fullName, style: theme.textTheme.headlineSmall),
+          Text(user.isHost ? l10n.roleHost : l10n.roleGuest),
+          const SizedBox(height: Space.lg),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: Icon(
+              user.emailVerified
+                  ? Icons.verified_outlined
+                  : Icons.mark_email_unread_outlined,
+            ),
+            title: Text(user.email),
+            subtitle: Text(
+              user.emailVerified ? l10n.emailVerified : l10n.emailUnverified,
+            ),
+            trailing: user.emailVerified
+                ? null
+                : const Icon(Icons.chevron_right),
+            onTap: user.emailVerified
+                ? null
+                : () => Get.toNamed(Routes.verifyEmail),
+          ),
+          const SizedBox(height: Space.lg),
+          OutlinedButton(
+            onPressed: session.loggingOut.value ? null : session.logOut,
+            child: Text(l10n.logout),
+          ),
+        ],
+      );
+    });
+  }
+}
