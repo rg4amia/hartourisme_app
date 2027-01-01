@@ -58,6 +58,29 @@ class ProfileTab extends StatelessWidget {
                 ? null
                 : () => Get.toNamed(Routes.verifyEmail),
           ),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            enabled: user.emailVerified,
+            leading: const Icon(Icons.home_work_outlined),
+            title: Text(user.isHost ? l10n.myListings : l10n.becomeHost),
+            subtitle: user.emailVerified ? null : Text(l10n.confirmEmailFirst),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Get.toNamed(Routes.hostListings),
+          ),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            enabled: user.emailVerified,
+            leading: const Icon(Icons.badge_outlined),
+            title: Text(l10n.verifyIdentity),
+            subtitle: Text(switch (user.hostVerification) {
+              'approved' => l10n.identityApproved,
+              'pending' => l10n.identityPending,
+              'rejected' => l10n.identityRejected,
+              _ => l10n.identityNotSent,
+            }),
+            trailing: const Icon(Icons.chevron_right),
+            onTap: () => Get.toNamed(Routes.hostVerification),
+          ),
           const SizedBox(height: Space.lg),
           OutlinedButton(
             onPressed: session.loggingOut.value ? null : session.logOut,

@@ -6,9 +6,9 @@ import '../../../core/error/failure.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/widgets/failure_text.dart';
 import '../../../core/widgets/notice.dart';
+import '../../../core/widgets/submit_controller.dart';
 import '../../../l10n/app_localizations.dart';
 import '../domain/credential_rules.dart';
-import 'form_controllers.dart';
 
 /// Mise en page commune aux écrans de compte.
 class AuthFormPage extends StatelessWidget {
@@ -83,6 +83,7 @@ class AppTextField extends StatefulWidget {
     required this.serverField,
     this.helper,
     this.obscure = false,
+    this.maxLines = 1,
     this.keyboardType,
     this.autofillHints,
     this.inputFormatters,
@@ -99,6 +100,7 @@ class AppTextField extends StatefulWidget {
   final String serverField;
   final String? helper;
   final bool obscure;
+  final int maxLines;
   final TextInputType? keyboardType;
   final Iterable<String>? autofillHints;
   final List<TextInputFormatter>? inputFormatters;
@@ -121,13 +123,16 @@ class _AppTextFieldState extends State<AppTextField> {
       () => TextFormField(
         controller: widget.controller,
         obscureText: _hidden,
+        maxLines: widget.maxLines,
         autocorrect: false,
         enableSuggestions: !widget.obscure,
         keyboardType: widget.keyboardType,
         autofillHints: widget.autofillHints,
         inputFormatters: widget.inputFormatters,
         textCapitalization: widget.capitalization,
-        textInputAction: widget.onSubmitted == null
+        textInputAction: widget.maxLines > 1
+            ? TextInputAction.newline
+            : widget.onSubmitted == null
             ? TextInputAction.next
             : TextInputAction.done,
         onFieldSubmitted: (_) => widget.onSubmitted?.call(),
@@ -137,6 +142,7 @@ class _AppTextFieldState extends State<AppTextField> {
           FieldError.invalidEmail => l10n.emailInvalid,
           FieldError.shortPassword => l10n.passwordTooShort,
           FieldError.invalidCode => l10n.codeInvalid,
+          FieldError.shortDescription => l10n.descriptionTooShort,
         },
         // Une erreur du serveur disparaît dès que l'on corrige.
         onChanged: (_) => widget.form.failure.value = null,

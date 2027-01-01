@@ -3,8 +3,6 @@
   "appName": "HAR Tourisme",
   "tabExplore": "Explorer",
   "tabProfile": "Profil",
-  "exploreTitle": "Les logements arrivent bientôt",
-  "exploreBody": "Vous pourrez chercher un studio, un appartement ou une villa et le visiter en 360°.",
   "profileGuestTitle": "Connectez-vous pour réserver",
   "profileGuestBody": "Vous pouvez parcourir les logements sans compte. Un compte est nécessaire pour réserver et écrire aux hôtes.",
   "login": "Se connecter",
@@ -24,12 +22,24 @@
   "forgotSent": "Si un compte existe avec cette adresse, un e-mail vient d'être envoyé.",
   "verifyTitle": "Confirmez votre e-mail",
   "verifyBody": "Saisissez le code à 6 chiffres envoyé à {email}.",
-  "@verifyBody": { "placeholders": { "email": { "type": "String" } } },
+  "@verifyBody": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
   "verifyCode": "Code à 6 chiffres",
   "verifySubmit": "Confirmer",
   "verifyResend": "Renvoyer le code",
   "verifyResendIn": "Renvoyer le code dans {seconds} s",
-  "@verifyResendIn": { "placeholders": { "seconds": { "type": "int" } } },
+  "@verifyResendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
   "verifyResent": "Nouveau code envoyé.",
   "verifyLater": "Plus tard",
   "emailUnverified": "Adresse e-mail à confirmer",
@@ -44,5 +54,252 @@
   "errorSession": "Votre session a expiré. Reconnectez-vous.",
   "errorTooMany": "Trop de tentatives. Patientez une minute avant de réessayer.",
   "errorSuspended": "Votre compte est suspendu. Contactez l'assistance.",
-  "errorServer": "Le service ne répond pas correctement. Réessayez dans un instant."
+  "errorServer": "Le service ne répond pas correctement. Réessayez dans un instant.",
+  "errorEmailNotVerified": "Confirmez d'abord votre adresse e-mail.",
+  "errorNotFound": "Cet élément n'est plus disponible.",
+  "errorConflict": "Cette action n'est plus possible. Actualisez la page.",
+  "errorListingHasBookings": "Cette annonce a des réservations : masquez-la au lieu de la supprimer.",
+  "errorListingIncomplete": "Complétez l'annonce avant de l'envoyer.",
+  "errorVerificationRequired": "Envoyez vos pièces d'identité avant de publier.",
+  "offlineTitle": "Pas de connexion",
+  "loadFailedTitle": "Chargement impossible",
+  "retry": "Réessayer",
+  "loading": "Chargement",
+  "clear": "Effacer",
+  "clearAll": "Tout effacer",
+  "cancel": "Annuler",
+  "delete": "Supprimer",
+  "save": "Enregistrer",
+  "increase": "Augmenter",
+  "decrease": "Diminuer",
+  "mapAttribution": "© les contributeurs d'OpenStreetMap",
+  "destinationHint": "Quartier, commune ou ville",
+  "filters": "Filtres",
+  "showMap": "Voir la carte",
+  "showList": "Voir la liste",
+  "noResultsTitle": "Aucun logement trouvé",
+  "noResultsBody": "Essayez une autre zone, d'autres dates ou moins de filtres.",
+  "filterDates": "Arrivée et départ",
+  "filterAnyDates": "Toutes les dates",
+  "filterGuests": "Voyageurs",
+  "filterMaxPrice": "Prix maximum par nuit (F CFA)",
+  "filterSort": "Trier par",
+  "sortRecommended": "Recommandés",
+  "sortCheapest": "Prix croissant",
+  "sortDearest": "Prix décroissant",
+  "filterType": "Type de logement",
+  "showResults": "Voir les logements",
+  "amenities": "Équipements",
+  "description": "Description",
+  "availability": "Disponibilités",
+  "availabilityHelp": "Les jours grisés sont déjà pris.",
+  "rules": "Règlement et conditions",
+  "location": "Emplacement",
+  "approximateLocation": "Zone approximative. L'adresse exacte est communiquée après confirmation du séjour.",
+  "host": "Votre hôte",
+  "hostVerified": "Identité vérifiée",
+  "myListings": "Mes annonces",
+  "becomeHost": "Proposer un logement",
+  "addListing": "Ajouter un logement",
+  "noListingsTitle": "Aucune annonce",
+  "noListingsBody": "Décrivez votre logement, ajoutez des photos, puis envoyez-le en validation.",
+  "confirmEmailFirst": "Confirmez d'abord votre adresse e-mail",
+  "statusDraft": "Brouillon",
+  "statusPending": "En cours de validation",
+  "statusRejected": "À corriger",
+  "statusOnline": "En ligne",
+  "statusHidden": "Masquée",
+  "pendingHelp": "Notre équipe vérifie cette annonce. Elle sera visible dès son approbation.",
+  "listingVisible": "Visible dans la recherche",
+  "sectionPresentation": "Présentation",
+  "sectionPlace": "Adresse et position",
+  "sectionPricing": "Prix et capacité",
+  "sectionComfort": "Équipements et règlement",
+  "sectionPhotos": "Photos",
+  "submitListing": "Envoyer en validation",
+  "deleteListing": "Supprimer l'annonce",
+  "deleteListingTitle": "Supprimer cette annonce ?",
+  "deleteListingBody": "L'annonce et ses photos seront supprimées définitivement.",
+  "missingTitle": "titre à ajouter",
+  "missingDescription": "description à ajouter",
+  "missingPrice": "prix à indiquer",
+  "missingAddress": "adresse à compléter",
+  "missingPosition": "position à placer sur la carte",
+  "missingPhotos": "3 photos au minimum",
+  "listingTitle": "Titre de l'annonce",
+  "listingTitleHelp": "Exemple : Studio meublé, Riviera 3",
+  "roomType": "Espace loué",
+  "descriptionTooShort": "Écrivez au moins 20 caractères.",
+  "city": "Ville",
+  "commune": "Commune",
+  "district": "Quartier",
+  "streetAddress": "Adresse ou repère",
+  "addressPrivate": "Jamais affichée dans la recherche",
+  "pinHelp": "Touchez la carte pour placer le logement.",
+  "pinPlaced": "Logement placé. Touchez la carte pour corriger.",
+  "priceField": "Prix par nuit (F CFA)",
+  "cleaningFeeField": "Frais de ménage (F CFA)",
+  "depositField": "Caution (F CFA)",
+  "bedrooms": "Chambres",
+  "beds": "Lits",
+  "bathrooms": "Salles de bain",
+  "minimumNights": "Nuits minimum",
+  "cancellation": "Annulation",
+  "instantBook": "Réservation immédiate",
+  "instantBookHelp": "Sans votre accord préalable",
+  "photosHelp": "Ajoutez entre 3 et 20 photos. Leur position GPS est retirée.",
+  "choosePhotos": "Choisir des photos",
+  "choosePhoto": "Choisir une photo",
+  "takePhoto": "Prendre une photo",
+  "mainPhoto": "Principale",
+  "makeMainPhoto": "Mettre en photo principale",
+  "photoActions": "Actions sur la photo",
+  "verifyIdentity": "Vérifier mon identité",
+  "verifyIdentityBody": "Photographiez vos documents bien à plat, sans reflet. Seule notre équipe de vérification peut les consulter.",
+  "idNumber": "Numéro de la pièce d'identité",
+  "idDocument": "Pièce d'identité",
+  "proofOfAddress": "Justificatif de domicile",
+  "photoReady": "Photo prête",
+  "documentsMissing": "Ajoutez les deux documents.",
+  "sendDocuments": "Envoyer mes documents",
+  "documentsSent": "Documents envoyés. Nous les vérifions.",
+  "identityApproved": "Identité vérifiée",
+  "identityApprovedBody": "Vous pouvez publier vos logements.",
+  "identityPending": "Vérification en cours",
+  "identityRejected": "Documents refusés, à renvoyer",
+  "identityNotSent": "Nécessaire pour publier un logement",
+  "pricePerNight": "{price} par nuit",
+  "@pricePerNight": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "ratingSummary": "{count, plural, =1{{rating}/5 · 1 avis} other{{rating}/5 · {count} avis}}",
+  "@ratingSummary": {
+    "placeholders": {
+      "rating": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cleaningFeeLine": "Frais de ménage : {amount}",
+  "@cleaningFeeLine": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "depositLine": "Caution : {amount}",
+  "@depositLine": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "checkInLine": "Arrivée à partir de {time}",
+  "@checkInLine": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "checkOutLine": "Départ avant {time}",
+  "@checkOutLine": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "cancellationLine": "Annulation : {policy}",
+  "@cancellationLine": {
+    "placeholders": {
+      "policy": {
+        "type": "String"
+      }
+    }
+  },
+  "photoPosition": "Photo {index} sur {count}",
+  "@photoPosition": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "resultCount": "{count, plural, =1{1 logement} other{{count} logements}}",
+  "@resultCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "guestCount": "{count, plural, =1{1 voyageur} other{{count} voyageurs}}",
+  "@guestCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bedCount": "{count, plural, =1{1 lit} other{{count} lits}}",
+  "@bedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bathroomCount": "{count, plural, =1{1 salle de bain} other{{count} salles de bain}}",
+  "@bathroomCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "minimumNightsLine": "{count, plural, =1{1 nuit minimum} other{{count} nuits minimum}}",
+  "@minimumNightsLine": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sendingPhotos": "{count, plural, =1{Envoi de la dernière photo} other{Envoi de {count} photos}}",
+  "@sendingPhotos": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "retryPhotos": "{count, plural, =1{Renvoyer la photo} other{Renvoyer {count} photos}}",
+  "@retryPhotos": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "bedroomCount": "{count, plural, =0{Sans chambre séparée} =1{1 chambre} other{{count} chambres}}",
+  "@bedroomCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

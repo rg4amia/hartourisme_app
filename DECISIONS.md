@@ -13,6 +13,8 @@ Une ligne par décision. On n'efface pas une décision remplacée : on change so
 | P5 | 31/12/2026 | Sur approbation : paiement après l'accord de l'hôte, 24 h pour répondre | Aucun remboursement en cas de refus | Dates retenues sans paiement | Validée |
 | P6 | 31/12/2026 | Après l'accord, 12 h pour payer ; les 15 minutes ne s'appliquent qu'à la réservation instantanée | Le client n'est pas forcément sur son téléphone quand l'hôte accepte | Dates retenues plus longtemps | Retenue au lancement de la phase 2 |
 | P7 | 31/12/2026 | Caution réglée directement entre client et hôte | Cohérent avec P1 | Pas d'arbitrage financier par la plateforme | Retenue au lancement de la phase 2 |
+| P8 | 01/01/2027 | Modifier le contenu d'une annonce approuvée la renvoie en validation, et la masque pendant ce temps | Éviter qu'une annonce change après contrôle | Plus de travail de modération | Retenue en phase 3, à confirmer |
+| P9 | 01/01/2027 | 3 photos au minimum, 20 au maximum | Annonce utile sans envoi trop lourd | Seuil arbitraire | Retenue en phase 3, à confirmer |
 
 ## Technique
 
@@ -29,6 +31,10 @@ Une ligne par décision. On n'efface pas une décision remplacée : on change so
 | T9 | 31/12/2026 | Confirmation de l'e-mail par code à 6 chiffres dans l'application | Pas de lien à ouvrir hors de l'application | Codée, non déployée |
 | T10 | 31/12/2026 | Laravel 12.78 et dépendances mises à jour sans attendre Laravel 13 | Une faille critique et des failles élevées corrigées | Codée, non déployée |
 | T11 | 31/12/2026 | OTP par SMS : Orange SMS API, avec repli e-mail | Environ 7 F le SMS, contre près de 0,49 $ chez Twilio | **Proposée** : livraison MTN et Moov à tester |
+| T12 | 01/01/2027 | Carte avec `flutter_map` et OpenStreetMap, adresse des tuiles configurable | Gratuit, sans clé dans l'application | Codée ; fournisseur à choisir avant la production |
+| T13 | 01/01/2027 | Position publique arrondie au centième de degré | Le site publiait l'adresse et le point exacts | Codée, non déployée |
+| T14 | 01/01/2027 | Photos redessinées par GD sur le serveur | Retire toutes les métadonnées, pas seulement le GPS | Codée, non déployée |
+| T15 | 01/01/2027 | Pièces d'identité chiffrées avec `APP_KEY` | Un accès au disque ne suffit plus pour les lire | Codée, non déployée |
 
 ## Points ouverts
 

@@ -13,7 +13,10 @@ Json searchQuery(SearchFilters filters, int page) => {
   if ((filters.checkIn, filters.checkOut) case (
     final checkIn?,
     final checkOut?,
-  )) ...{'check_in': _day(checkIn), 'check_out': _day(checkOut)},
+  )) ...{
+    'check_in': _day(checkIn),
+    'check_out': _day(checkOut),
+  },
   if (filters.guests > 1) 'guests': filters.guests,
   'max_price': ?filters.maxPrice,
   'property_type': ?filters.propertyType,

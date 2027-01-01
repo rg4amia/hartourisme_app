@@ -7,6 +7,8 @@ import 'package:hartourisme_app/features/auth/domain/auth_repository.dart';
 import 'package:hartourisme_app/features/auth/domain/user.dart';
 import 'package:mocktail/mocktail.dart';
 
+export 'listing_fakes.dart';
+
 class MockAuthRepository extends Mock implements AuthRepository {}
 
 class MemoryStore implements SecureStore {

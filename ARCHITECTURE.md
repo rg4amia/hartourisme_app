@@ -1,6 +1,6 @@
 # Architecture
 
-Cible validée en phase 1. Le socle (phase 2) est en place : `core`, `auth`, et côté API le compte, le profil et la lecture des séjours. Le reste est à venir. Les choix et leurs raisons sont dans [DECISIONS.md](DECISIONS.md).
+Cible validée en phase 1. Le socle (phase 2) et les annonces (phase 3) sont en place : `core`, `auth`, `listings`, `hosting`, et côté API le compte, la lecture des séjours, la recherche et l'espace hôte. Le reste est à venir. Les choix et leurs raisons sont dans [DECISIONS.md](DECISIONS.md).
 
 ## Vue d'ensemble
 
@@ -27,11 +27,11 @@ lib/
     presentation/  pages, widgets, contrôleurs GetX, binding
 ```
 
-Fonctionnalités : `auth`, `search`, `property`, `tour`, `booking`, `payment`, `messaging`, `reviews`, `favorites`, `host_listing`, `host_calendar`, `host_bookings`, `profile`.
+Fonctionnalités : `auth`, `listings` (recherche et fiche), `hosting` (espace hôte) ; à venir `tour`, `booking`, `payment`, `messaging`, `reviews`, `favorites`.
 
 Règles :
 - `domain` n'importe ni Flutter, ni GetX, ni `data`. Un test en CI le vérifie.
-- Un contrôleur appelle des cas d'usage, jamais le réseau.
+- Un contrôleur appelle un cas d'usage, ou l'interface du repository quand il n'y a aucune règle à ajouter. Jamais le réseau.
 - Un repository renvoie un `Result` (`sealed class`) : succès, ou erreur typée (réseau, session, validation, conflit, serveur).
 - Jetons en stockage sécurisé. Annonces, favoris et séjours en cache local.
 - Trois environnements : dev, staging, production. Aucun secret dans l'application.
@@ -47,11 +47,24 @@ Règles :
 | Domaine | Routes principales (`/api/v1`) |
 |---|---|
 | Compte | `POST auth/register`, `auth/login`, `auth/email/verify`, `auth/forgot-password`, `auth/otp` (à venir), `auth/refresh`, `auth/logout` ; `GET·PATCH·DELETE me` |
-| Catalogue | `GET properties`, `properties/{id}`, `properties/{id}/availability`, `properties/{id}/tour`, `amenities`, `areas` |
+| Catalogue | `GET listings`, `listings/{id}`, `listings/{id}/availability`, `listing-options` ; `listings/{id}/tour` (à venir) |
 | Séjour | `POST quotes`, `POST bookings`, `GET bookings`, `bookings/{id}`, `POST bookings/{id}/cancel`, `bookings/{id}/payments`, `GET bookings/{id}/receipt` |
 | Social | `GET·POST conversations`, `conversations/{id}/messages` ; `POST bookings/{id}/review` ; `PUT·DELETE favorites/{property}` ; `POST reports` |
-| Hôte | `POST host/verification` ; `host/properties` (CRUD, `submit`) ; `host/properties/{id}/media`, `rooms`, `tour`, `blocks`, `pricing-rules` ; `POST host/bookings/{id}/accept`, `reject` ; `GET host/stats` |
+| Hôte | `POST host/verification` ; `host/listings` (CRUD, `submit`, `photos`) ; à venir : `host/listings/{id}/rooms`, `tour`, `blocks`, `pricing-rules` ; `POST host/bookings/{id}/accept`, `reject` ; `GET host/stats` |
 | Appareil | `PUT·DELETE devices/{token}` |
+
+## Annonce
+
+`draft` → `pending` (envoi) → `approved` ou `rejected`. Règles dans `ListingReviewService`, communes au site, à l'API et au back-office :
+
+- envoi : titre, description, prix, adresse, position, 3 photos, et pièces d'identité déjà transmises ;
+- approbation refusée tant que l'identité de l'hôte n'est pas validée ;
+- changer le texte, le type, le règlement, l'adresse ou les photos d'une annonce approuvée la renvoie en validation ; changer le prix, non ;
+- suppression refusée s'il existe une réservation ou une tentative de paiement.
+
+**Recherche.** `addresses.search_text` contient le lieu sans accents ni majuscules. Une recherche par dates écarte les séjours, les retenues de paiement et les jours fermés.
+
+**Photos.** `ListingPhotoService` redessine chaque image (2048 px au plus) et crée une vignette : les métadonnées, dont le GPS, disparaissent.
 
 ## Réservation
 
@@ -104,6 +117,6 @@ users ─┬─ owner_verifications
 ## Sécurité
 
 - Chaque ressource est autorisée côté serveur ; un test vérifie l'accès croisé.
-- Pièces d'identité : disque privé et consultations journalisées (fait en phase 0) ; chiffrement en phase 3, avec la vérification des hôtes.
-- Coordonnées GPS retirées des photos ; adresse exacte absente des réponses avant confirmation.
+- Pièces d'identité : disque privé et consultations journalisées (phase 0), chiffrées avec `APP_KEY` (phase 3). Perdre cette clé rend les pièces illisibles ; la changer impose de garder l'ancienne dans `APP_PREVIOUS_KEYS`.
+- Coordonnées GPS retirées des photos ; adresse exacte absente des réponses avant confirmation, position publique arrondie à 1 km environ, sur le site comme dans l'application.
 - Référentiel : OWASP MASVS, revue complète en phase 7.

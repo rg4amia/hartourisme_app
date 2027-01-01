@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -52,6 +53,26 @@ void main() {
     expect(results, everyElement(isA<Success<String>>()));
     expect(server.count('auth/refresh'), 1);
     expect((await tokens.read())!.refresh, 'r2');
+  });
+
+  test('un fichier repart intact après le renouvellement du jeton', () async {
+    final directory = await Directory.systemTemp.createTemp('photo');
+    addTearDown(() => directory.delete(recursive: true));
+    final photo = await File('${directory.path}/p.jpg').writeAsString('abc');
+    final server = renewingServer(refresh: (200, renewed));
+
+    final result = await client(server).send(
+      'POST',
+      'photos',
+      data: {'numero': '1'},
+      files: {'photo': photo.path},
+      parse: (body) => body['data'] as String,
+    );
+
+    expect(result, isA<Success<String>>());
+    final resent = server.requests.last.data as FormData;
+    expect(resent.fields.single.value, '1');
+    expect(resent.files.single.value.length, 3);
   });
 
   test('ferme la session quand le renouvellement est refusé', () async {
@@ -139,6 +160,15 @@ void main() {
         'account_suspended',
       ),
     );
+    expect(await failure(404, {}), isA<NotFoundFailure>());
+    expect(
+      await failure(409, {'code': 'listing_incomplete'}),
+      isA<ConflictFailure>().having(
+        (f) => f.code,
+        'code',
+        'listing_incomplete',
+      ),
+    );
     expect(await failure(429, {}), isA<TooManyRequestsFailure>());
     expect(await failure(500, {}), isA<ServerFailure>());
     expect(await failure(200, {'data': 42}), isA<ServerFailure>());
@@ -146,7 +176,7 @@ void main() {
 
   test('refuse HTTP hors développement', () {
     void validate(String env, String url) =>
-        AppConfig(environment: env, apiBaseUrl: url).validate();
+        AppConfig(environment: env, apiBaseUrl: url, mapTileUrl: '').validate();
     expect(() => validate('production', 'http://a.test'), throwsStateError);
     expect(() => validate('dev', ''), throwsStateError);
     validate('dev', 'http://10.0.2.2:8000');

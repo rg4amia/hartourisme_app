@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
+import 'core/media/photo_picker.dart';
 import 'core/routing/routes.dart';
 import 'core/theme/app_theme.dart';
+import 'core/widgets/app_map.dart';
 import 'features/auth/domain/auth_repository.dart';
 import 'features/auth/presentation/auth_bindings.dart';
 import 'features/auth/presentation/forgot_password_page.dart';
@@ -11,12 +13,31 @@ import 'features/auth/presentation/register_page.dart';
 import 'features/auth/presentation/session_controller.dart';
 import 'features/auth/presentation/verify_email_page.dart';
 import 'features/home/home_page.dart';
+import 'features/hosting/domain/hosting_repository.dart';
+import 'features/hosting/presentation/host_listing_page.dart';
+import 'features/hosting/presentation/host_listings_page.dart';
+import 'features/hosting/presentation/host_verification_page.dart';
+import 'features/hosting/presentation/hosting_bindings.dart';
+import 'features/listings/domain/listing_repository.dart';
+import 'features/listings/presentation/listing_page.dart';
+import 'features/listings/presentation/listing_search_controller.dart';
 import 'l10n/app_localizations.dart';
 
 class HarTourismeApp extends StatelessWidget {
-  const HarTourismeApp({super.key, required this.authRepository});
+  const HarTourismeApp({
+    super.key,
+    required this.authRepository,
+    required this.listingRepository,
+    required this.hostingRepository,
+    required this.photoPicker,
+    required this.mapTiles,
+  });
 
   final AuthRepository authRepository;
+  final ListingRepository listingRepository;
+  final HostingRepository hostingRepository;
+  final PhotoPicker photoPicker;
+  final MapTiles mapTiles;
 
   @override
   Widget build(BuildContext context) => GetMaterialApp(
@@ -30,6 +51,11 @@ class HarTourismeApp extends StatelessWidget {
     initialBinding: BindingsBuilder(() {
       Get.put<AuthRepository>(authRepository, permanent: true);
       Get.put(SessionController(authRepository), permanent: true);
+      Get.put<ListingRepository>(listingRepository, permanent: true);
+      Get.put<HostingRepository>(hostingRepository, permanent: true);
+      Get.put<PhotoPicker>(photoPicker, permanent: true);
+      Get.put(mapTiles, permanent: true);
+      Get.put(ListingSearchController(listingRepository), permanent: true);
     }),
     initialRoute: Routes.home,
     getPages: [
@@ -53,6 +79,29 @@ class HarTourismeApp extends StatelessWidget {
         name: Routes.verifyEmail,
         page: () => const VerifyEmailPage(),
         binding: VerifyEmailBinding(),
+      ),
+      GetPage(
+        name: Routes.listing,
+        page: () => const ListingDetailPage(),
+        binding: BindingsBuilder(() {
+          final id = Get.arguments as String;
+          Get.lazyPut(() => ListingController(Get.find(), id));
+        }),
+      ),
+      GetPage(
+        name: Routes.hostListings,
+        page: () => const HostListingsPage(),
+        binding: HostListingsBinding(),
+      ),
+      GetPage(
+        name: Routes.hostListing,
+        page: () => const HostListingPage(),
+        binding: HostListingBinding(),
+      ),
+      GetPage(
+        name: Routes.hostVerification,
+        page: () => const HostVerificationPage(),
+        binding: HostVerificationBinding(),
       ),
     ],
   );

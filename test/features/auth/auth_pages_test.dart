@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:get/get.dart';
-import 'package:hartourisme_app/app.dart';
 import 'package:hartourisme_app/core/error/failure.dart';
 import 'package:hartourisme_app/core/error/result.dart';
 import 'package:hartourisme_app/features/auth/domain/user.dart';
@@ -29,7 +28,7 @@ void main() {
   });
 
   Future<void> start(WidgetTester tester) async {
-    await tester.pumpWidget(HarTourismeApp(authRepository: repository));
+    await tester.pumpWidget(testApp(auth: repository));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Profil'));
     await tester.pumpAndSettle();

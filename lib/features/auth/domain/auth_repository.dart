@@ -19,4 +19,11 @@ abstract interface class AuthRepository {
   Future<Result<void>> resendEmailCode();
   Future<Result<void>> requestPasswordReset(String email);
   Future<void> logout();
+
+  /// Envoie les pièces d'identité ; le compte devient hôte, en attente.
+  Future<Result<User>> sendHostDocuments({
+    required String idNumber,
+    required String idDocumentPath,
+    required String proofOfAddressPath,
+  });
 }

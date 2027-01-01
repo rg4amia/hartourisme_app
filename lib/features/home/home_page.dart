@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../../core/widgets/state_message.dart';
 import '../../l10n/app_localizations.dart';
 import '../auth/presentation/profile_tab.dart';
+import '../listings/presentation/explore_tab.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -21,14 +21,7 @@ class _HomePageState extends State<HomePage> {
       body: SafeArea(
         child: IndexedStack(
           index: _tab,
-          children: [
-            StateMessage(
-              icon: Icons.travel_explore,
-              title: l10n.exploreTitle,
-              body: l10n.exploreBody,
-            ),
-            const ProfileTab(),
-          ],
+          children: [const ExploreTab(), const ProfileTab()],
         ),
       ),
       bottomNavigationBar: NavigationBar(

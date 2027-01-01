@@ -35,6 +35,24 @@ class ApiAuthRepository implements AuthRepository {
   }
 
   @override
+  Future<Result<User>> sendHostDocuments({
+    required String idNumber,
+    required String idDocumentPath,
+    required String proofOfAddressPath,
+  }) => _saveUser(
+    _api.send(
+      'POST',
+      'host/verification',
+      data: {'government_id_number': idNumber},
+      files: {
+        'id_document': idDocumentPath,
+        'proof_of_address': proofOfAddressPath,
+      },
+      parse: _user,
+    ),
+  );
+
+  @override
   Future<Result<User>> fetchUser() =>
       _saveUser(_api.send('GET', 'me', parse: _user));
 

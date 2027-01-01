@@ -112,18 +112,6 @@ abstract class AppLocalizations {
   /// **'Profil'**
   String get tabProfile;
 
-  /// No description provided for @exploreTitle.
-  ///
-  /// In fr, this message translates to:
-  /// **'Les logements arrivent bientôt'**
-  String get exploreTitle;
-
-  /// No description provided for @exploreBody.
-  ///
-  /// In fr, this message translates to:
-  /// **'Vous pourrez chercher un studio, un appartement ou une villa et le visiter en 360°.'**
-  String get exploreBody;
-
   /// No description provided for @profileGuestTitle.
   ///
   /// In fr, this message translates to:
@@ -351,6 +339,780 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Le service ne répond pas correctement. Réessayez dans un instant.'**
   String get errorServer;
+
+  /// No description provided for @errorEmailNotVerified.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmez d\'abord votre adresse e-mail.'**
+  String get errorEmailNotVerified;
+
+  /// No description provided for @errorNotFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cet élément n\'est plus disponible.'**
+  String get errorNotFound;
+
+  /// No description provided for @errorConflict.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette action n\'est plus possible. Actualisez la page.'**
+  String get errorConflict;
+
+  /// No description provided for @errorListingHasBookings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette annonce a des réservations : masquez-la au lieu de la supprimer.'**
+  String get errorListingHasBookings;
+
+  /// No description provided for @errorListingIncomplete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Complétez l\'annonce avant de l\'envoyer.'**
+  String get errorListingIncomplete;
+
+  /// No description provided for @errorVerificationRequired.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyez vos pièces d\'identité avant de publier.'**
+  String get errorVerificationRequired;
+
+  /// No description provided for @offlineTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de connexion'**
+  String get offlineTitle;
+
+  /// No description provided for @loadFailedTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chargement impossible'**
+  String get loadFailedTitle;
+
+  /// No description provided for @retry.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réessayer'**
+  String get retry;
+
+  /// No description provided for @loading.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chargement'**
+  String get loading;
+
+  /// No description provided for @clear.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer'**
+  String get clear;
+
+  /// No description provided for @clearAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout effacer'**
+  String get clearAll;
+
+  /// No description provided for @cancel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annuler'**
+  String get cancel;
+
+  /// No description provided for @delete.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer'**
+  String get delete;
+
+  /// No description provided for @save.
+  ///
+  /// In fr, this message translates to:
+  /// **'Enregistrer'**
+  String get save;
+
+  /// No description provided for @increase.
+  ///
+  /// In fr, this message translates to:
+  /// **'Augmenter'**
+  String get increase;
+
+  /// No description provided for @decrease.
+  ///
+  /// In fr, this message translates to:
+  /// **'Diminuer'**
+  String get decrease;
+
+  /// No description provided for @mapAttribution.
+  ///
+  /// In fr, this message translates to:
+  /// **'© les contributeurs d\'OpenStreetMap'**
+  String get mapAttribution;
+
+  /// No description provided for @destinationHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quartier, commune ou ville'**
+  String get destinationHint;
+
+  /// No description provided for @filters.
+  ///
+  /// In fr, this message translates to:
+  /// **'Filtres'**
+  String get filters;
+
+  /// No description provided for @showMap.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir la carte'**
+  String get showMap;
+
+  /// No description provided for @showList.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir la liste'**
+  String get showList;
+
+  /// No description provided for @noResultsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun logement trouvé'**
+  String get noResultsTitle;
+
+  /// No description provided for @noResultsBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Essayez une autre zone, d\'autres dates ou moins de filtres.'**
+  String get noResultsBody;
+
+  /// No description provided for @filterDates.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrivée et départ'**
+  String get filterDates;
+
+  /// No description provided for @filterAnyDates.
+  ///
+  /// In fr, this message translates to:
+  /// **'Toutes les dates'**
+  String get filterAnyDates;
+
+  /// No description provided for @filterGuests.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voyageurs'**
+  String get filterGuests;
+
+  /// No description provided for @filterMaxPrice.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix maximum par nuit (F CFA)'**
+  String get filterMaxPrice;
+
+  /// No description provided for @filterSort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trier par'**
+  String get filterSort;
+
+  /// No description provided for @sortRecommended.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recommandés'**
+  String get sortRecommended;
+
+  /// No description provided for @sortCheapest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix croissant'**
+  String get sortCheapest;
+
+  /// No description provided for @sortDearest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix décroissant'**
+  String get sortDearest;
+
+  /// No description provided for @filterType.
+  ///
+  /// In fr, this message translates to:
+  /// **'Type de logement'**
+  String get filterType;
+
+  /// No description provided for @showResults.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voir les logements'**
+  String get showResults;
+
+  /// No description provided for @amenities.
+  ///
+  /// In fr, this message translates to:
+  /// **'Équipements'**
+  String get amenities;
+
+  /// No description provided for @description.
+  ///
+  /// In fr, this message translates to:
+  /// **'Description'**
+  String get description;
+
+  /// No description provided for @availability.
+  ///
+  /// In fr, this message translates to:
+  /// **'Disponibilités'**
+  String get availability;
+
+  /// No description provided for @availabilityHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les jours grisés sont déjà pris.'**
+  String get availabilityHelp;
+
+  /// No description provided for @rules.
+  ///
+  /// In fr, this message translates to:
+  /// **'Règlement et conditions'**
+  String get rules;
+
+  /// No description provided for @location.
+  ///
+  /// In fr, this message translates to:
+  /// **'Emplacement'**
+  String get location;
+
+  /// No description provided for @approximateLocation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Zone approximative. L\'adresse exacte est communiquée après confirmation du séjour.'**
+  String get approximateLocation;
+
+  /// No description provided for @host.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre hôte'**
+  String get host;
+
+  /// No description provided for @hostVerified.
+  ///
+  /// In fr, this message translates to:
+  /// **'Identité vérifiée'**
+  String get hostVerified;
+
+  /// No description provided for @myListings.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mes annonces'**
+  String get myListings;
+
+  /// No description provided for @becomeHost.
+  ///
+  /// In fr, this message translates to:
+  /// **'Proposer un logement'**
+  String get becomeHost;
+
+  /// No description provided for @addListing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter un logement'**
+  String get addListing;
+
+  /// No description provided for @noListingsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune annonce'**
+  String get noListingsTitle;
+
+  /// No description provided for @noListingsBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Décrivez votre logement, ajoutez des photos, puis envoyez-le en validation.'**
+  String get noListingsBody;
+
+  /// No description provided for @confirmEmailFirst.
+  ///
+  /// In fr, this message translates to:
+  /// **'Confirmez d\'abord votre adresse e-mail'**
+  String get confirmEmailFirst;
+
+  /// No description provided for @statusDraft.
+  ///
+  /// In fr, this message translates to:
+  /// **'Brouillon'**
+  String get statusDraft;
+
+  /// No description provided for @statusPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'En cours de validation'**
+  String get statusPending;
+
+  /// No description provided for @statusRejected.
+  ///
+  /// In fr, this message translates to:
+  /// **'À corriger'**
+  String get statusRejected;
+
+  /// No description provided for @statusOnline.
+  ///
+  /// In fr, this message translates to:
+  /// **'En ligne'**
+  String get statusOnline;
+
+  /// No description provided for @statusHidden.
+  ///
+  /// In fr, this message translates to:
+  /// **'Masquée'**
+  String get statusHidden;
+
+  /// No description provided for @pendingHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notre équipe vérifie cette annonce. Elle sera visible dès son approbation.'**
+  String get pendingHelp;
+
+  /// No description provided for @listingVisible.
+  ///
+  /// In fr, this message translates to:
+  /// **'Visible dans la recherche'**
+  String get listingVisible;
+
+  /// No description provided for @sectionPresentation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Présentation'**
+  String get sectionPresentation;
+
+  /// No description provided for @sectionPlace.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse et position'**
+  String get sectionPlace;
+
+  /// No description provided for @sectionPricing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix et capacité'**
+  String get sectionPricing;
+
+  /// No description provided for @sectionComfort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Équipements et règlement'**
+  String get sectionComfort;
+
+  /// No description provided for @sectionPhotos.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photos'**
+  String get sectionPhotos;
+
+  /// No description provided for @submitListing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer en validation'**
+  String get submitListing;
+
+  /// No description provided for @deleteListing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer l\'annonce'**
+  String get deleteListing;
+
+  /// No description provided for @deleteListingTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Supprimer cette annonce ?'**
+  String get deleteListingTitle;
+
+  /// No description provided for @deleteListingBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'annonce et ses photos seront supprimées définitivement.'**
+  String get deleteListingBody;
+
+  /// No description provided for @missingTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'titre à ajouter'**
+  String get missingTitle;
+
+  /// No description provided for @missingDescription.
+  ///
+  /// In fr, this message translates to:
+  /// **'description à ajouter'**
+  String get missingDescription;
+
+  /// No description provided for @missingPrice.
+  ///
+  /// In fr, this message translates to:
+  /// **'prix à indiquer'**
+  String get missingPrice;
+
+  /// No description provided for @missingAddress.
+  ///
+  /// In fr, this message translates to:
+  /// **'adresse à compléter'**
+  String get missingAddress;
+
+  /// No description provided for @missingPosition.
+  ///
+  /// In fr, this message translates to:
+  /// **'position à placer sur la carte'**
+  String get missingPosition;
+
+  /// No description provided for @missingPhotos.
+  ///
+  /// In fr, this message translates to:
+  /// **'3 photos au minimum'**
+  String get missingPhotos;
+
+  /// No description provided for @listingTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Titre de l\'annonce'**
+  String get listingTitle;
+
+  /// No description provided for @listingTitleHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Exemple : Studio meublé, Riviera 3'**
+  String get listingTitleHelp;
+
+  /// No description provided for @roomType.
+  ///
+  /// In fr, this message translates to:
+  /// **'Espace loué'**
+  String get roomType;
+
+  /// No description provided for @descriptionTooShort.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écrivez au moins 20 caractères.'**
+  String get descriptionTooShort;
+
+  /// No description provided for @city.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ville'**
+  String get city;
+
+  /// No description provided for @commune.
+  ///
+  /// In fr, this message translates to:
+  /// **'Commune'**
+  String get commune;
+
+  /// No description provided for @district.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quartier'**
+  String get district;
+
+  /// No description provided for @streetAddress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse ou repère'**
+  String get streetAddress;
+
+  /// No description provided for @addressPrivate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jamais affichée dans la recherche'**
+  String get addressPrivate;
+
+  /// No description provided for @pinHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez la carte pour placer le logement.'**
+  String get pinHelp;
+
+  /// No description provided for @pinPlaced.
+  ///
+  /// In fr, this message translates to:
+  /// **'Logement placé. Touchez la carte pour corriger.'**
+  String get pinPlaced;
+
+  /// No description provided for @priceField.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prix par nuit (F CFA)'**
+  String get priceField;
+
+  /// No description provided for @cleaningFeeField.
+  ///
+  /// In fr, this message translates to:
+  /// **'Frais de ménage (F CFA)'**
+  String get cleaningFeeField;
+
+  /// No description provided for @depositField.
+  ///
+  /// In fr, this message translates to:
+  /// **'Caution (F CFA)'**
+  String get depositField;
+
+  /// No description provided for @bedrooms.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chambres'**
+  String get bedrooms;
+
+  /// No description provided for @beds.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lits'**
+  String get beds;
+
+  /// No description provided for @bathrooms.
+  ///
+  /// In fr, this message translates to:
+  /// **'Salles de bain'**
+  String get bathrooms;
+
+  /// No description provided for @minimumNights.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nuits minimum'**
+  String get minimumNights;
+
+  /// No description provided for @cancellation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annulation'**
+  String get cancellation;
+
+  /// No description provided for @instantBook.
+  ///
+  /// In fr, this message translates to:
+  /// **'Réservation immédiate'**
+  String get instantBook;
+
+  /// No description provided for @instantBookHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sans votre accord préalable'**
+  String get instantBookHelp;
+
+  /// No description provided for @photosHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez entre 3 et 20 photos. Leur position GPS est retirée.'**
+  String get photosHelp;
+
+  /// No description provided for @choosePhotos.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir des photos'**
+  String get choosePhotos;
+
+  /// No description provided for @choosePhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisir une photo'**
+  String get choosePhoto;
+
+  /// No description provided for @takePhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Prendre une photo'**
+  String get takePhoto;
+
+  /// No description provided for @mainPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Principale'**
+  String get mainPhoto;
+
+  /// No description provided for @makeMainPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mettre en photo principale'**
+  String get makeMainPhoto;
+
+  /// No description provided for @photoActions.
+  ///
+  /// In fr, this message translates to:
+  /// **'Actions sur la photo'**
+  String get photoActions;
+
+  /// No description provided for @verifyIdentity.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifier mon identité'**
+  String get verifyIdentity;
+
+  /// No description provided for @verifyIdentityBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photographiez vos documents bien à plat, sans reflet. Seule notre équipe de vérification peut les consulter.'**
+  String get verifyIdentityBody;
+
+  /// No description provided for @idNumber.
+  ///
+  /// In fr, this message translates to:
+  /// **'Numéro de la pièce d\'identité'**
+  String get idNumber;
+
+  /// No description provided for @idDocument.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pièce d\'identité'**
+  String get idDocument;
+
+  /// No description provided for @proofOfAddress.
+  ///
+  /// In fr, this message translates to:
+  /// **'Justificatif de domicile'**
+  String get proofOfAddress;
+
+  /// No description provided for @photoReady.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo prête'**
+  String get photoReady;
+
+  /// No description provided for @documentsMissing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez les deux documents.'**
+  String get documentsMissing;
+
+  /// No description provided for @sendDocuments.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer mes documents'**
+  String get sendDocuments;
+
+  /// No description provided for @documentsSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Documents envoyés. Nous les vérifions.'**
+  String get documentsSent;
+
+  /// No description provided for @identityApproved.
+  ///
+  /// In fr, this message translates to:
+  /// **'Identité vérifiée'**
+  String get identityApproved;
+
+  /// No description provided for @identityApprovedBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous pouvez publier vos logements.'**
+  String get identityApprovedBody;
+
+  /// No description provided for @identityPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérification en cours'**
+  String get identityPending;
+
+  /// No description provided for @identityRejected.
+  ///
+  /// In fr, this message translates to:
+  /// **'Documents refusés, à renvoyer'**
+  String get identityRejected;
+
+  /// No description provided for @identityNotSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nécessaire pour publier un logement'**
+  String get identityNotSent;
+
+  /// No description provided for @pricePerNight.
+  ///
+  /// In fr, this message translates to:
+  /// **'{price} par nuit'**
+  String pricePerNight(String price);
+
+  /// No description provided for @ratingSummary.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{{rating}/5 · 1 avis} other{{rating}/5 · {count} avis}}'**
+  String ratingSummary(String rating, int count);
+
+  /// No description provided for @cleaningFeeLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Frais de ménage : {amount}'**
+  String cleaningFeeLine(String amount);
+
+  /// No description provided for @depositLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Caution : {amount}'**
+  String depositLine(String amount);
+
+  /// No description provided for @checkInLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrivée à partir de {time}'**
+  String checkInLine(String time);
+
+  /// No description provided for @checkOutLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Départ avant {time}'**
+  String checkOutLine(String time);
+
+  /// No description provided for @cancellationLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'Annulation : {policy}'**
+  String cancellationLine(String policy);
+
+  /// No description provided for @photoPosition.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo {index} sur {count}'**
+  String photoPosition(int index, int count);
+
+  /// No description provided for @resultCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 logement} other{{count} logements}}'**
+  String resultCount(int count);
+
+  /// No description provided for @guestCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 voyageur} other{{count} voyageurs}}'**
+  String guestCount(int count);
+
+  /// No description provided for @bedCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 lit} other{{count} lits}}'**
+  String bedCount(int count);
+
+  /// No description provided for @bathroomCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 salle de bain} other{{count} salles de bain}}'**
+  String bathroomCount(int count);
+
+  /// No description provided for @minimumNightsLine.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 nuit minimum} other{{count} nuits minimum}}'**
+  String minimumNightsLine(int count);
+
+  /// No description provided for @sendingPhotos.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{Envoi de la dernière photo} other{Envoi de {count} photos}}'**
+  String sendingPhotos(int count);
+
+  /// No description provided for @retryPhotos.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{Renvoyer la photo} other{Renvoyer {count} photos}}'**
+  String retryPhotos(int count);
+
+  /// No description provided for @bedroomCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =0{Sans chambre séparée} =1{1 chambre} other{{count} chambres}}'**
+  String bedroomCount(int count);
 }
 
 class _AppLocalizationsDelegate

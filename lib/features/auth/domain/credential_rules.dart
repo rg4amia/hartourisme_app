@@ -1,4 +1,10 @@
-enum FieldError { required, invalidEmail, shortPassword, invalidCode }
+enum FieldError {
+  required,
+  invalidEmail,
+  shortPassword,
+  invalidCode,
+  shortDescription,
+}
 
 /// Contrôles immédiats. Le serveur reste seul juge.
 abstract final class CredentialRules {
